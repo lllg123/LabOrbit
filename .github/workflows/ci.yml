@@ -29,4 +29,5 @@ jobs:
           moon info
           git diff --exit-code
       - name: Check help
-        run: moon run cmd/laborbit -- --help | grep -F 'Usage: laborbit'
+        run: |
+          moon run cmd/laborbit -- --help | grep -F 'Usage: laborbit'
