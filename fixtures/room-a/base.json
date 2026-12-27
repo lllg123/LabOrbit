@@ -1,0 +1,8 @@
+[
+  {"device_id":"pc-01","room":"A","seat":"A01","os":"Windows 11","software":[{"name":"moon","version":"0.1.20261104"},{"name":"Git","version":"2.54.0"}]},
+  {"device_id":"pc-02","room":"A","seat":"A02","os":"Windows 11","software":[{"name":"moon","version":"0.1.20261104"}]},
+  {"device_id":"pc-03","room":"A","seat":"A03","os":"Windows 10","software":[{"name":"moon","version":"0.1.20260901"}]},
+  {"device_id":"pc-04","room":"A","seat":"A04","os":"Windows 11","software":[{"name":"moon"}]},
+  {"device_id":"pc-05","room":"A","seat":"A05","os":"Windows 11","software":[{"name":"moon","version":null}]},
+  {"device_id":"pc-06","room":"A","seat":"A06","os":"Windows 11","software":[]}
+]

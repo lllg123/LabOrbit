@@ -14,3 +14,25 @@ test "reject unknown commands and trailing arguments" {
     assert_eq(code, 2)
   }
 }
+
+///|
+test "inventory requires a file and a valid optional room" {
+  for
+    args in [
+      ["inventory"],
+      ["inventory", "--room"],
+      ["inventory", "--room", "A"],
+      ["inventory", "--room", "", "a.json"],
+      ["inventory", "--unknown"],
+    ] {
+    let (code, _) = run(args[:])
+    assert_eq(code, 2)
+  }
+}
+
+///|
+test "a missing file is a data error with the failing path" {
+  let (code, message) = run(["inventory", "missing-inventory-example.json"])
+  assert_eq(code, 1)
+  assert_true(message.contains("missing-inventory-example.json"))
+}

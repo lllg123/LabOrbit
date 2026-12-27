@@ -3,12 +3,39 @@ const HELP : String =
   #|LabOrbit - MoonBit classroom tools
   #|
   #|Usage: laborbit [--help]
+  #|       laborbit inventory [--room ROOM] FILE [FILE ...]
+  #|  inventory     Merge UTF-8 JSON snapshots in order and print JSON
+  #|  --room ROOM   Select one room after merging
   #|  -h, --help    Show this help
+
+///|
+fn inventory(files : ArrayView[String], room : String?) -> (Int32, String) {
+  if files.is_empty() || files.any(f => f.has_prefix("-")) {
+    return (2, "Expected inventory JSON file(s). Run laborbit --help.")
+  }
+  let mut stock = @lab.Inventory::new()
+  for file in files {
+    let source = @fs.read_file_to_string(file) catch {
+      _ => return (1, "Cannot read UTF-8 inventory file: " + file)
+    }
+    stock = stock.with_snapshot(source) catch {
+      @lab.InvalidInventory(reason) => return (1, file + ": " + reason)
+    }
+  }
+  (0, @json.to_json(stock.devices(room?)).stringify(indent=2))
+}
 
 ///|
 fn run(args : ArrayView[String]) -> (Int32, String) {
   match args {
     [] | ["--help"] | ["-h"] => (0, HELP)
+    ["inventory", "--room", room, .. files] => {
+      if room.trim().is_empty() || room.has_prefix("-") {
+        return (2, "Expected a room after --room.")
+      }
+      inventory(files, Some(room))
+    }
+    ["inventory", .. files] => inventory(files, None)
     _ => (2, "Invalid arguments. Run laborbit --help.")
   }
 }
@@ -16,8 +43,9 @@ fn run(args : ArrayView[String]) -> (Int32, String) {
 ///|
 fn main {
   let (code, message) = run(@env.args()[1:])
-  println(message)
   if code != 0 {
+    eprintln(message)
     @env.exit(code)
   }
+  println(message)
 }

@@ -11,3 +11,7 @@ keywords = [ "education", "lab", "inventory" ]
 preferred_target = "native"
 
 description = "Classroom lab inventory and course environment checks for MoonBit"
+
+import {
+  "moonbitlang/x@0.5.5",
+}

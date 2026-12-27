@@ -1,1 +1,3 @@
-// Public LabOrbit library.
+import {
+  "moonbitlang/core/json",
+}

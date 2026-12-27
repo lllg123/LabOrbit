@@ -20,6 +20,7 @@ jobs:
           curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- '0.10.20+65efd5b93'
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
       - run: moon version --all
+      - run: moon update
       - run: moon fmt --check
       - run: moon check --target native --deny-warn
       - run: moon test --target native --deny-warn
@@ -31,3 +32,7 @@ jobs:
       - name: Check help
         run: |
           moon run cmd/laborbit -- --help | grep -F 'Usage: laborbit'
+      - name: Import inventory and apply an update
+        run: |
+          moon run cmd/laborbit -- inventory --room A fixtures/room-a/base.json fixtures/room-a/update.json > "$RUNNER_TEMP/inventory.json"
+          jq -e 'length == 6 and .[3].device_id == "pc-04" and .[3].software[0].version == "0.1.20261104"' "$RUNNER_TEMP/inventory.json"

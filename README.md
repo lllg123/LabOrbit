@@ -2,20 +2,52 @@
 
 LabOrbit 面向高校计算机实验课，帮助教师在开课前找出需要处理的座位，帮助学生在保留自己作业的同时恢复课程文件。首个使用场景是 MoonBit 入门课。
 
-**开发进度**　C02 已提供原生 CLI 的帮助入口和持续集成。下表的教学流程仍在规划中。
+**开发进度**　C03 已支持导入机房设备清单、更新软件快照和按机房查询。课程模板、实机探测、环境修复、AI 辅导与统计报表仍在规划中。
 
 ## 本地运行
 
 安装 MoonBit 工具链和可用的原生 C 编译器后，在仓库根目录运行以下命令。本地验证使用 MoonBit 编译器 `0.10.20+65efd5b93`。
 
 ```sh
+moon update
 moon check --target native
 moon test --target native
 moon build --target native
 moon run cmd/laborbit -- --help
 ```
 
-不传参数或传入 `-h`、`--help` 均会打印帮助。无效参数返回退出码 2。
+不传参数或传入 `-h`、`--help` 均会打印帮助。文件或数据错误返回退出码 1，无效参数返回 2。错误写入标准错误流。
+
+## 导入六台设备并更新 A04
+
+在仓库根目录依次执行以下命令。第一条读取[初始清单](fixtures/room-a/base.json)，第二条叠加[更新文件](fixtures/room-a/update.json)并只显示 A 机房。
+
+```sh
+moon run cmd/laborbit -- inventory fixtures/room-a/base.json
+moon run cmd/laborbit -- inventory --room A fixtures/room-a/base.json fixtures/room-a/update.json
+```
+
+两次都应输出 6 台设备。第二次输出中，`pc-04` 的 `moon` 版本从未知变为 `0.1.20261104`。命令按文件顺序在内存中合并，最后按机房、座位排序输出 JSON。不会修改输入文件，也不会跨进程保存状态。需要保存时，将成功输出重定向到一个新文件，下次作为首个输入。
+
+每份文件是 UTF-8 JSON 数组。下面是一台设备的完整记录。
+
+```json
+[
+  {
+    "device_id": "pc-04",
+    "room": "A",
+    "seat": "A04",
+    "os": "Windows 11",
+    "software": [{"name": "moon", "version": "0.1.20261104"}]
+  }
+]
+```
+
+- 同一文件内 `device_id` 全局唯一。后续文件以该编号整条替换设备记录，保留未提及的设备。重复导入同一文件不会增加设备数。
+- 同一机房内座位唯一。按每批更新后的分配检查冲突，支持在同一文件中交换座位。用 `fixtures/room-a/conflict.json` 代替初始清单可看到 A07 冲突及两条记录的编号，整批拒绝导入。
+- `software` 是必填数组，每台设备上的软件名唯一。版本字段缺失或为 `null` 表示版本未知，输出时省略该字段。空数组表示本次没有软件记录。字符串字段不能为空或带首尾空白。
+
+在 MoonBit 中，可用 `Inventory::new()` 建立清单，调用 `with_snapshot(source)` 返回更新后的清单，再用 `devices(room="A")` 查询。可运行示例见[接口测试](inventory_test.mbt)。
 
 ## 第一堂课如何演示
 

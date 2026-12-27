@@ -1,11 +1,48 @@
 // Generated using `moon info`, DON'T EDIT IT
 package "lllg123/laborbit"
 
+import {
+  "moonbitlang/core/json",
+}
+
 // Values
 
 // Errors
+pub(all) suberror InventoryError {
+  InvalidInventory(String)
+}
 
 // Types and methods
+#derive(Eq, @json.FromJson, @json.ToJson)
+pub struct Device {
+  device_id : String
+  room : String
+  seat : String
+  os : String
+  software : Array[Software]
+}
+pub fn Device::equal(Self, Self) -> Bool
+pub fn Device::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Device::not_equal(Self, Self) -> Bool
+pub fn Device::to_json(Self) -> @json.Json
+
+pub struct Inventory {
+  // private fields
+}
+pub fn Inventory::devices(Self, room? : String) -> Array[Device]
+pub fn Inventory::new() -> Self
+pub fn Inventory::with_snapshot(Self, String) -> Self raise InventoryError
+
+#derive(Eq, @json.ToJson)
+pub struct Software {
+  name : String
+  version : String?
+}
+pub fn Software::equal(Self, Self) -> Bool
+pub fn Software::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Software::not_equal(Self, Self) -> Bool
+pub fn Software::to_json(Self) -> @json.Json
+pub impl @json.FromJson for Software
 
 // Type aliases
 

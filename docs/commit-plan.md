@@ -157,7 +157,8 @@ git diff --check
 | 计划编号 | 实际提交 | 日期 | 验证证据 | 遗留事项 |
 |---|---|---|---|---|
 | C01 | `bb5790e` | 2026-12-27 | 已核对三类角色、六座位初检和恢复复检结果 | 课堂流程待实现 |
-| C02 | `chore: bootstrap the MoonBit module and CI` | 2026-12-27 | Native 检查、构建、2 个 CLI 测试和帮助输出通过 | 待导入设备清单 |
+| C02 | `734aa72`、`54110db` | 2026-12-27 | Native 检查、构建、2 个 CLI 测试和帮助输出通过，修复 YAML 后 GitHub Actions 通过 | 已建立 CLI 与 CI |
+| C03 | `feat: import lab seats and software inventory` | 2026-12-27 | 16 项测试通过，六座位样例更新后仍为 6 台，A07 冲突定位到两条记录 | 文件按顺序合并，结果按需导出 |
 
 ## 六、后续课程扩展
 
