@@ -61,6 +61,7 @@ pub struct Inventory {
 }
 pub fn Inventory::devices(Self, room? : String) -> Array[Device]
 pub fn Inventory::new() -> Self
+pub fn Inventory::session(Self, CourseTemplate, String, String, String, Int32) -> Session raise
 pub fn Inventory::with_snapshot(Self, String) -> Self raise InventoryError
 
 pub(all) enum MoonFact {
@@ -97,6 +98,20 @@ pub struct Requirement {
 pub fn Requirement::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
 pub fn Requirement::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
+pub struct Session {
+  session_id : String
+  task_id : String
+  round : Int32
+  room : String
+  template : CourseTemplate
+  targets : ReadOnlyArray[Target]
+}
+pub fn Session::aggregate(Self, Map[String, String]) -> @json.Json
+pub fn Session::parse(String) -> Self raise
+pub fn Session::receipt(Self, Snapshot) -> @json.Json raise
+pub fn Session::to_json(Self) -> @json.Json
+
 pub struct Snapshot {
   device_id : String
   room : String
@@ -120,6 +135,14 @@ pub fn Software::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonD
 pub fn Software::not_equal(Self, Self) -> Bool
 pub fn Software::to_json(Self) -> @json.Json
 pub impl @json.FromJson for Software
+
+#derive(@json.FromJson, @json.ToJson)
+pub struct Target {
+  device_id : String
+  seat : String
+}
+pub fn Target::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Target::to_json(Self) -> @json.Json
 
 pub(all) enum WorkspaceFact {
   Directory

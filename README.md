@@ -2,7 +2,7 @@
 
 LabOrbit 面向高校计算机实验课，帮助教师在开课前找出需要处理的座位，帮助学生在保留自己作业的同时恢复课程文件。首个使用场景是 MoonBit 入门课。
 
-**开发进度**　C06 已支持资产清单、课程模板、本机环境采集、单机自检和快照复查。批量汇总、环境修复、AI 辅导与统计报表仍在规划中。
+**开发进度**　C07 已支持资产清单、课程模板、本机环境采集、单机自检和快照复查及机房汇总。环境修复、AI 辅导与统计报表仍在规划中。
 
 ## 本地运行
 
@@ -102,6 +102,19 @@ moon run cmd/laborbit -- check examples/moonbit-intro/template.json examples/moo
 | 所有必需项符合 | `pass`，可能仍有建议项告警 |
 
 命令成功生成报告时退出码为 0，自动化流程应读取 JSON 的 `status`。当前只验证模板中列出的环境要求，资源完整性和示例项目能否运行分别由 C08、C10 实现。
+
+## 机房批次与回执
+
+先创建 `local` 目录。第一条命令固定课次 intro、任务 first、第 1 轮、A 机房名单和模板。第二条汇总六份合成回执。
+
+```sh
+moon run cmd/laborbit -- session intro first 1 A fixtures/room-a/base.json examples/moonbit-intro/template.json > local/batch.json
+moon run cmd/laborbit -- aggregate local/batch.json fixtures/receipts/a01.json fixtures/receipts/a02.json fixtures/receipts/a03.json fixtures/receipts/a04.json fixtures/receipts/a05.json fixtures/receipts/a06.json
+moon run cmd/laborbit -- receipt local/batch.json local/probe.json
+moon run cmd/laborbit -- aggregate-snapshots local/batch.json local/probe.json
+```
+
+样例中 A04 模拟资源缺件，A06 只回报上次课。预期 5/6 回报，2/6 通过。按座位查看 `seats` 和 `issues`。同设备取最新时间，同一时刻优先保留失败。损坏文件列入 `damaged`，错班、旧轮次与版本不符列入 `ignored`。原始快照不带课次，后两条命令会将其绑定至所选批次，仅用于确定来自本轮的快照。跨轮次收集请保存并汇总已绑定的回执。
 
 ## 第一堂课如何演示
 

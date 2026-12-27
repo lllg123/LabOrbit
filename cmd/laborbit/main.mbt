@@ -8,6 +8,10 @@ const HELP : String =
   #|       laborbit template validate FILE
   #|       laborbit template publish FILE DIR
   #|       laborbit probe DEVICE ROOM SEAT DIR
+  #|       laborbit session SESSION TASK ROUND ROOM INVENTORY TEMPLATE
+  #|       laborbit receipt SESSION_FILE SNAPSHOT
+  #|       laborbit aggregate SESSION_FILE [RECEIPT ...]
+  #|       laborbit aggregate-snapshots SESSION_FILE [SNAPSHOT ...]
   #|       laborbit check TEMPLATE SNAPSHOT
   #|       laborbit self-check TEMPLATE DEVICE ROOM SEAT DIR
   #|  check         Compare a saved probe with the course template
@@ -37,6 +41,13 @@ fn inventory(files : ArrayView[String], room : String?) -> (Int32, String) {
 async fn run(args : ArrayView[String]) -> (Int32, String) {
   match args {
     [] | ["--help"] | ["-h"] => (0, HELP)
+    ["session", ..]
+    | ["receipt", ..]
+    | ["aggregate", ..]
+    | ["aggregate-snapshots", ..] =>
+      batch_command(args) catch {
+        e => (1, "Batch error: " + e.to_string())
+      }
     ["check", path, file] => check_course(path, Saved(file))
     ["self-check", path, device, room, seat, dir] =>
       check_course(path, Local(device, room, seat, dir))

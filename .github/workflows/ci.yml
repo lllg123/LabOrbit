@@ -51,3 +51,7 @@ jobs:
           jq -e '.status == "pass" and .warning_count == 1 and .checks[2].reason == "os_mismatch"' "$RUNNER_TEMP/live.json"
           diff <(jq 'del(.observed_at_ms)' "$RUNNER_TEMP/live.json") <(jq 'del(.observed_at_ms)' "$RUNNER_TEMP/replay.json")
           moon run cmd/laborbit -- check "$template" examples/moonbit-intro/timeout.json | jq -e '.status == "unknown" and .checks[0].reason == "moon_timeout"'
+      - name: Rehearse six seats
+        run: |
+          moon run cmd/laborbit -- session intro first 1 A fixtures/room-a/base.json examples/moonbit-intro/template.json > "$RUNNER_TEMP/session.json"
+          moon run cmd/laborbit -- aggregate "$RUNNER_TEMP/session.json" fixtures/receipts/*.json | jq -e '.total == 6 and .reported == 5 and .counts == {"pass":2,"fail":2,"unknown":1,"unreported":1}'

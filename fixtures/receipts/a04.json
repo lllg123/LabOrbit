@@ -1,0 +1,16 @@
+{
+  "session_id": "intro",
+  "task_id": "first",
+  "round": 1,
+  "room": "A",
+  "course_id": "moonbit-intro",
+  "template_version": "1.0.0",
+  "resource_version": "starter-1",
+  "device_id": "pc-04",
+  "seat": "A04",
+  "observed_at_ms": "1798352000000",
+  "status": "fail",
+  "reasons": [
+    "resource_missing"
+  ]
+}
