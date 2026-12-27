@@ -30,6 +30,7 @@ pub struct Bundle {
 }
 pub fn Bundle::export_json(Self) -> String
 pub fn Bundle::file(Self, String) -> Bytes raise
+pub fn Bundle::managed_files(Self) -> Map[String, Bytes] raise
 pub fn Bundle::new(CourseTemplate, Map[String, Bytes]) -> Self raise
 pub fn Bundle::parse(String) -> Self raise
 pub fn Bundle::paths(Self) -> Array[String]

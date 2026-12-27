@@ -9,6 +9,8 @@ import {
 // Values
 pub async fn claim(@laborbit.Delivery, String, String, String) -> @json.Json
 
+pub async fn repair(@laborbit.Bundle, String, Bool, async () -> @json.Json) -> @json.Json
+
 pub async fn stage(@laborbit.Bundle, String) -> Unit
 
 pub async fn verify(@laborbit.Bundle, String) -> Unit

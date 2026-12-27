@@ -71,3 +71,18 @@ jobs:
           moon run cmd/laborbit -- starter "$task" "$bundle" pc-01 "$RUNNER_TEMP/pc01" --confirm > "$RUNNER_TEMP/starter.json"
           jq -e '.status == "pass" and .starter_reason == "passed"' "$RUNNER_TEMP/starter.json"
           moon run cmd/laborbit -- aggregate "$RUNNER_TEMP/session.json" "$RUNNER_TEMP/starter.json" | jq -e '.counts.pass == 1'
+      - name: Rehearse recovery on a disposable student installation
+        run: |
+          bundle="$RUNNER_TEMP/moonbit-intro@starter-1.bundle.json"
+          task="$RUNNER_TEMP/intro@first@1.task.json"
+          root="$RUNNER_TEMP/pc01"
+          active=$(jq -r '.[-1]' "$root/current.json")
+          assets="$root/$active/resources"
+          printf 'my work' > "$assets/exercise.txt"
+          mv "$assets/start.mbt" "$RUNNER_TEMP/expected.mbt"
+          moon run cmd/laborbit -- repair "$task" "$bundle" pc-01 "$root" | jq -e '.status == "preview" and (.changes | length) == 1'
+          test ! -e "$assets/start.mbt"
+          moon run cmd/laborbit -- repair "$task" "$bundle" pc-01 "$root" --confirm | jq -e '.status == "repaired" and .recheck.status == "pass"'
+          cmp "$assets/start.mbt" "$RUNNER_TEMP/expected.mbt"
+          test "$(cat "$assets/exercise.txt")" = "my work"
+          moon run cmd/laborbit -- repair "$task" "$bundle" pc-01 "$root" --confirm | jq -e '.status == "unchanged"'

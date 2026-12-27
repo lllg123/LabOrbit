@@ -2,7 +2,7 @@
 
 LabOrbit 面向高校计算机实验课，帮助教师在开课前找出需要处理的座位，帮助学生在保留自己作业的同时恢复课程文件。首个使用场景是 MoonBit 入门课。
 
-**开发进度**　C10 已支持资产清单、课程模板、环境自检、机房汇总、资源打包、按座位领取和示例验证。环境修复、AI 辅导与教学统计仍在规划中。
+**开发进度**　C11 已支持资产清单、课程模板、环境自检、机房汇总、资源打包、按座位领取、示例验证和受管文件恢复。AI 辅导与教学统计仍在规划中。
 
 ## 本地运行
 
@@ -153,6 +153,17 @@ moon run cmd/laborbit -- aggregate local/batch.json local/starter.json
 命令核对当前任务、本机环境及受管资源，然后从已校验的包还原临时副本，依次运行 `moon check` 和 `moon test`，每步限时 60 秒。副本隔离构建文件，执行权限仍为当前用户。复用 `examples/moonbit-intro/resources` 中的起始项目。缺少确认参数时不运行。
 
 报告保留 `checks`、执行阶段 `stage` 和原因码 `starter_reason`，不包含原始日志。示例失败时总状态为 `fail`，超时或无法执行时为 `unknown`。请使用此回执统计完整就绪情况，旧版 `receipt` 仅反映环境检查。
+
+## 预览与恢复
+
+先执行第一条命令检查 `changes`。如果决定取消，到此停止即可。确认可恢复所列文件且信任教师示例后，再执行第二条。
+
+```sh
+moon run cmd/laborbit -- repair local/intro@first@1.task.json local/moonbit-intro@starter-1.bundle.json pc-01 local/pc-01
+moon run cmd/laborbit -- repair local/intro@first@1.task.json local/moonbit-intro@starter-1.bundle.json pc-01 local/pc-01 --confirm
+```
+
+只处理当前任务的模板和文件清单。学生练习请另存，避免直接编辑受管文件。预览不写盘，确认后按当时的差异执行。先备份被替换的文件，再补齐缺件并复检。成功时返回 `repaired` 和备份目录名，按 `plan.json` 的零起始下标对应 `old-N`。复检失败时恢复原内容并撤销新增文件，返回 `rolled_back`。文件已一致时返回 `unchanged`。系统依赖异常时请联系管理员。恢复期间请勿同时领取或编辑文件，断电或进程被强制终止后需人工检查备份。
 
 ## 第一堂课如何演示
 

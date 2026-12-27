@@ -1,4 +1,5 @@
 import {
+  "moonbitlang/async/os_error",
   "moonbitlang/core/json",
   "lllg123/laborbit" @lab,
   "lllg123/laborbit/internal/bundle",

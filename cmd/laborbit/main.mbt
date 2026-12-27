@@ -13,6 +13,7 @@ const HELP : String =
   #|       laborbit publish SESSION_FILE BUNDLE STORE
   #|       laborbit claim TASK_FILE BUNDLE DEVICE WORKSPACE
   #|       laborbit starter TASK_FILE BUNDLE DEVICE WORKSPACE --confirm
+  #|       laborbit repair TASK_FILE BUNDLE DEVICE WORKSPACE [--confirm]
   #|       laborbit deliveries TASK_FILE [REPLY ...]
   #|       laborbit session SESSION TASK ROUND ROOM INVENTORY TEMPLATE
   #|       laborbit receipt SESSION_FILE SNAPSHOT
@@ -47,6 +48,37 @@ fn inventory(files : ArrayView[String], room : String?) -> (Int32, String) {
 async fn run(args : ArrayView[String]) -> (Int32, String) {
   match args {
     [] | ["--help"] | ["-h"] => (0, HELP)
+    ["repair", task, file, device, root]
+    | ["repair", task, file, device, root, "--confirm"] =>
+      try {
+        let context = @runner.open(task, file, device, root)
+        if args.length() == 6 {
+          let facts = @probe.collect(
+            device,
+            context.task.session.room,
+            context.target.seat,
+            context.dir,
+          )
+          let report = context.archive.template.check(facts)
+          if report.status != "pass" || facts.moon.status() != "ok" {
+            let blocked : Json = {
+              "status": "blocked",
+              "reason": "contact_administrator",
+              "preflight": report.to_json(),
+            }
+            return (0, blocked.stringify(indent=2))
+          }
+        }
+        let result = @workspace.repair(
+          context.archive,
+          context.dir,
+          args.length() == 6,
+          () => context.run(),
+        )
+        (0, result.stringify(indent=2))
+      } catch {
+        e => (1, e.to_string())
+      }
     ["starter", task, file, device, root, "--confirm"] =>
       try {
         let context = @runner.open(task, file, device, root)
