@@ -18,6 +18,18 @@ pub(all) suberror TemplateError {
 
 // Types and methods
 #derive(@json.ToJson)
+pub struct CheckResult {
+  key : String
+  required : Bool
+  expected : String
+  actual : String
+  status : String
+  reason : String
+  next_step : String
+}
+pub fn CheckResult::to_json(Self) -> @json.Json
+
+#derive(@json.ToJson)
 pub struct CourseTemplate {
   schema_version : Int32
   course_id : String
@@ -25,6 +37,7 @@ pub struct CourseTemplate {
   resource_version : String
   checks : ReadOnlyArray[Requirement]
 }
+pub fn CourseTemplate::check(Self, Snapshot) -> PreflightReport
 pub fn CourseTemplate::export_json(Self) -> String
 pub fn CourseTemplate::new(String, String, String, String) -> Self raise TemplateError
 pub fn CourseTemplate::parse(String) -> Self raise TemplateError
@@ -57,7 +70,23 @@ pub(all) enum MoonFact {
   Unparseable
   Failed
 }
+pub fn MoonFact::from_version(StringView) -> Self
 pub fn MoonFact::status(Self) -> String
+
+#derive(@json.ToJson)
+pub struct PreflightReport {
+  course_id : String
+  template_version : String
+  resource_version : String
+  device_id : String
+  room : String
+  seat : String
+  observed_at_ms : UInt64
+  status : String
+  warning_count : Int32
+  checks : ReadOnlyArray[CheckResult]
+}
+pub fn PreflightReport::to_json(Self) -> @json.Json
 
 #derive(@json.FromJson, @json.ToJson)
 pub struct Requirement {

@@ -85,9 +85,7 @@ fn validate_template(
     }
     seen[item.key] = i
     let allowed = match item.key {
-      "moon.version" =>
-        !item.expected.is_empty() &&
-        item.expected.iter().all(c => c.is_ascii_graphic())
+      "moon.version" => MoonFact::from_version(item.expected) is Available(_)
       "workspace" => item.expected == "directory"
       "os" => item.expected is ("Windows" | "Linux" | "macOS")
       _ => raise InvalidTemplate(field + ".key: unsupported check")

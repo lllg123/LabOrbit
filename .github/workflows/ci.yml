@@ -43,3 +43,11 @@ jobs:
           moon run cmd/laborbit -- probe pc-01 A A01 . > "$RUNNER_TEMP/probe.json"
           version=$(moon version | awk 'NR == 1 {print $2}')
           jq -e --arg v "$version" 'length == 1 and .[0].os == "Linux" and .[0].moon_status == "ok" and .[0].software[0].version == $v and .[0].workspace_status == "directory"' "$RUNNER_TEMP/probe.json"
+      - name: Check live and saved preflight reports
+        run: |
+          template=examples/moonbit-intro/template.json
+          moon run cmd/laborbit -- self-check "$template" pc-01 A A01 . > "$RUNNER_TEMP/live.json"
+          moon run cmd/laborbit -- check "$template" "$RUNNER_TEMP/probe.json" > "$RUNNER_TEMP/replay.json"
+          jq -e '.status == "pass" and .warning_count == 1 and .checks[2].reason == "os_mismatch"' "$RUNNER_TEMP/live.json"
+          diff <(jq 'del(.observed_at_ms)' "$RUNNER_TEMP/live.json") <(jq 'del(.observed_at_ms)' "$RUNNER_TEMP/replay.json")
+          moon run cmd/laborbit -- check "$template" examples/moonbit-intro/timeout.json | jq -e '.status == "unknown" and .checks[0].reason == "moon_timeout"'

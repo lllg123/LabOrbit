@@ -8,6 +8,10 @@ const HELP : String =
   #|       laborbit template validate FILE
   #|       laborbit template publish FILE DIR
   #|       laborbit probe DEVICE ROOM SEAT DIR
+  #|       laborbit check TEMPLATE SNAPSHOT
+  #|       laborbit self-check TEMPLATE DEVICE ROOM SEAT DIR
+  #|  check         Compare a saved probe with the course template
+  #|  self-check    Probe this machine and report pass, fail or unknown
   #|  inventory     Merge UTF-8 JSON snapshots in order and print JSON
   #|  --room ROOM   Select one room after merging
   #|  -h, --help    Show this help
@@ -33,6 +37,9 @@ fn inventory(files : ArrayView[String], room : String?) -> (Int32, String) {
 async fn run(args : ArrayView[String]) -> (Int32, String) {
   match args {
     [] | ["--help"] | ["-h"] => (0, HELP)
+    ["check", path, file] => check_course(path, Saved(file))
+    ["self-check", path, device, room, seat, dir] =>
+      check_course(path, Local(device, room, seat, dir))
     ["probe", device, room, seat, dir] => {
       let snapshot = @probe.collect(device, room, seat, dir) catch {
         @lab.InvalidInventory(reason) => return (1, reason)

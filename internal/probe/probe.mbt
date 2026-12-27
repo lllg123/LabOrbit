@@ -5,12 +5,7 @@ fn parse_version(output : String) -> @lab.MoonFact {
   }
   let parts = line.trim().split(" ").filter(s => !s.is_empty()).to_array()
   guard parts is ["moon", version, ..] else { return Unparseable }
-  let segments = version.split(".").to_array()
-  guard segments.length() == 3 &&
-    segments.all(s => !s.is_empty() && s.iter().all(c => c.is_ascii_digit())) else {
-    return Unparseable
-  }
-  Available(version.to_owned())
+  @lab.MoonFact::from_version(version)
 }
 
 ///|

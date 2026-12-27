@@ -29,6 +29,17 @@ pub struct Snapshot {
 }
 
 ///|
+/// Parse the same three-part numeric version in templates, live and saved facts.
+pub fn MoonFact::from_version(version : StringView) -> MoonFact {
+  let parts = version.split(".").to_array()
+  guard parts.length() == 3 &&
+    parts.all(s => !s.is_empty() && s.iter().all(c => c.is_ascii_digit())) else {
+    return Unparseable
+  }
+  Available(version.to_owned())
+}
+
+///|
 pub fn MoonFact::status(self : MoonFact) -> String {
   match self {
     Available(_) => "ok"
@@ -68,7 +79,11 @@ pub fn Snapshot::new(
     raise InvalidInventory("observed_at_ms: expected a positive timestamp")
   }
   if moon is Available(version) {
-    validate_field(version, "moon.version")
+    guard MoonFact::from_version(version) is Available(_) else {
+      raise InvalidInventory(
+        "moon.version: expected a three-part numeric version",
+      )
+    }
   }
   { device_id, room, seat, os, observed_at_ms, moon, workspace, }
 }

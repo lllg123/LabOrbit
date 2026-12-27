@@ -1,0 +1,12 @@
+[
+  {
+    "device_id": "pc-05",
+    "room": "A",
+    "seat": "A05",
+    "os": "Windows",
+    "software": [],
+    "observed_at_ms": "1798352000000",
+    "moon_status": "timeout",
+    "workspace_status": "directory"
+  }
+]

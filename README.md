@@ -2,7 +2,7 @@
 
 LabOrbit 面向高校计算机实验课，帮助教师在开课前找出需要处理的座位，帮助学生在保留自己作业的同时恢复课程文件。首个使用场景是 MoonBit 入门课。
 
-**开发进度**　C05 已支持资产清单、课程模板和本机环境采集。模板对照、环境修复、AI 辅导与统计报表仍在规划中。
+**开发进度**　C06 已支持资产清单、课程模板、本机环境采集、单机自检和快照复查。批量汇总、环境修复、AI 辅导与统计报表仍在规划中。
 
 ## 本地运行
 
@@ -81,6 +81,27 @@ moon run cmd/laborbit -- inventory local/probe.json
 | `workspace_status` | `directory`、`missing`、`not_directory`、`unknown` |
 
 即使工具缺失也会导出快照。没有安装 MoonBit 的机器需直接运行已构建的 `laborbit` 可执行文件。资产查询只保留清单字段，且按设备整条替换。探测只采集 `moon`，因此请保留原始快照，避免把查询结果覆盖回完整的软件台账。
+
+## 单机自检与离线复查
+
+现场自检只需要模板、设备编号、机房、座位和工作目录。复查直接使用保存的探测文件，不再采集本机状态。
+
+```sh
+moon run cmd/laborbit -- self-check examples/moonbit-intro/template.json pc-01 A A01 .
+moon run cmd/laborbit -- check examples/moonbit-intro/template.json local/probe.json
+moon run cmd/laborbit -- check examples/moonbit-intro/template.json examples/moonbit-intro/timeout.json
+```
+
+最后一条使用合成的 A05 超时样例，预期总状态为 `unknown`，首项原因码为 `moon_timeout`。每份报告保留模板和资源版本、原始采集时间、设备与座位信息。检查项按模板顺序列出期望值、实测值、原因码和中文处理建议。
+
+| 判定 | 对总状态的影响 |
+|---|---|
+| 必需项明确不符，如工具缺失、版本不匹配或目录不存在 | `fail`，优先于证据不足 |
+| 必需项证据不足，如采集超时或输出无法解析 | 没有明确失败时为 `unknown` |
+| 建议项不匹配或无法核实 | 单项显示 `warning`，计入 `warning_count` |
+| 所有必需项符合 | `pass`，可能仍有建议项告警 |
+
+命令成功生成报告时退出码为 0，自动化流程应读取 JSON 的 `status`。当前只验证模板中列出的环境要求，资源完整性和示例项目能否运行分别由 C08、C10 实现。
 
 ## 第一堂课如何演示
 
