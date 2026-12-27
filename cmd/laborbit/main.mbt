@@ -18,6 +18,7 @@ const HELP : String =
   #|       laborbit tutor REPORT [--confirm PREVIEW_DIGEST]
   #|       laborbit event SESSION EXERCISE STUDENT SEAT start|verified|complete
   #|       laborbit progress SESSION EXERCISE ROSTER_OR_DASH [EVENT ...]
+  #|       laborbit report html|csv SESSION PROGRESS [RECEIPT ...]
   #|       laborbit deliveries TASK_FILE [REPLY ...]
   #|       laborbit session SESSION TASK ROUND ROOM INVENTORY TEMPLATE
   #|       laborbit receipt SESSION_FILE SNAPSHOT
@@ -52,6 +53,20 @@ fn inventory(files : ArrayView[String], room : String?) -> (Int32, String) {
 async fn run(args : ArrayView[String]) -> (Int32, String) {
   match args {
     [] | ["--help"] | ["-h"] => (0, HELP)
+    ["report", format, file, progress, .. paths] if format is ("html" | "csv") =>
+      try {
+        let receipts = Map([])
+        for path in paths {
+          receipts[path] = @fs.read_file_to_string(path) catch { _ => "" }
+        }
+        let r = session_file(file).report(
+          @fs.read_file_to_string(progress),
+          receipts,
+        )
+        (0, if format == "html" { @report.html(r) } else { @report.csv(r) })
+      } catch {
+        e => (1, e.to_string())
+      }
     ["event", ..] | ["progress", ..] =>
       progress_command(args) catch {
         e => (1, e.to_string())

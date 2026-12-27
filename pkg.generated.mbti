@@ -51,6 +51,20 @@ pub struct CheckResult {
 }
 pub fn CheckResult::to_json(Self) -> @json.Json
 
+pub struct ClassReport {
+  session : Session
+  exercise : String
+  seats : Array[SeatResult]
+  learners : Array[LearnerResult]
+  total : Int32?
+  started : Int32
+  verified : Int32
+  completed : Int32
+  issues : Array[Issue]
+  damaged : Int32
+  ignored : Int32
+}
+
 #derive(@json.ToJson)
 pub struct CourseTemplate {
   schema_version : Int32
@@ -97,6 +111,21 @@ pub fn Inventory::new() -> Self
 pub fn Inventory::session(Self, CourseTemplate, String, String, String, Int32) -> Session raise
 pub fn Inventory::with_snapshot(Self, String) -> Self raise InventoryError
 
+pub struct Issue {
+  code : String
+  current : Array[String]
+  cumulative : Array[String]
+}
+
+#derive(@json.FromJson)
+pub struct LearnerResult {
+  student_id : String
+  started : Bool
+  verified : Bool
+  completed : Bool
+}
+pub fn LearnerResult::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+
 pub(all) enum MoonFact {
   Available(String)
   Missing
@@ -131,6 +160,15 @@ pub struct Requirement {
 pub fn Requirement::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
 pub fn Requirement::to_json(Self) -> @json.Json
 
+#derive(@json.FromJson)
+pub struct SeatResult {
+  seat : String
+  device_id : String
+  status : String
+  reasons : Array[String]
+}
+pub fn SeatResult::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+
 #derive(@json.ToJson)
 pub struct Session {
   session_id : String
@@ -146,6 +184,7 @@ pub fn Session::parse(String) -> Self raise
 pub fn Session::pin(Self, Bundle) -> Delivery raise
 pub fn Session::progress(Self, String, String?, Array[String]) -> @json.Json raise
 pub fn Session::receipt(Self, Snapshot) -> @json.Json raise
+pub fn Session::report(Self, String, Map[String, String]) -> ClassReport raise
 pub fn Session::starter_receipt(Self, Snapshot, String, String) -> @json.Json raise
 pub fn Session::to_json(Self) -> @json.Json
 

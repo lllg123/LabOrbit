@@ -2,7 +2,7 @@
 
 LabOrbit 面向高校计算机实验课，帮助教师在开课前找出需要处理的座位，帮助学生在保留自己作业的同时恢复课程文件。首个使用场景是 MoonBit 入门课。
 
-**开发进度**　C14 已支持资产清单、课程模板、环境自检、机房汇总、资源打包、按座位领取、示例验证、受管文件恢复、离线错误解释和可选 AI 辅导。已支持独立的练习检查点统计。
+**开发进度**　C15 已支持资产清单、课程模板、环境自检、机房汇总、资源打包、按座位领取、示例验证、受管文件恢复、离线错误解释和可选 AI 辅导。教师可分别查看实验进度与设备状态，导出 HTML 和 CSV。
 
 ## 本地运行
 
@@ -201,6 +201,17 @@ moon run cmd/laborbit -- progress local/batch.json twice fixtures/progress/roste
 ```
 
 前三条各输出一个事件，可另存成文件。最后一条读取合成样例，也可传入多份单事件或数组文件。课次、任务和练习相同时，按匿名编号合并，不要求座位相同。收到开始、验证通过和完成三项证据才计为完成。教师示例通过不计入学生进度。名单为 JSON 字符串数组，传 `-` 表示没有名单，此时 `total` 为 null，只报人数。
+
+## 导出教师报表
+
+在上一步得到 `local/progress.json` 后，使用同一批次的回执和 A04 复检记录。命令从标准输出生成独立 HTML 或 UTF-8 CSV。请将包含学习编号的实际报表保存在受控目录。
+
+```sh
+moon run cmd/laborbit -- report html local/batch.json local/progress.json fixtures/receipts/a01.json fixtures/receipts/a02.json fixtures/receipts/a03.json fixtures/receipts/a04.json fixtures/receipts/a05.json fixtures/receipts/a06.json fixtures/progress/a04-recheck.json > local/classroom.html
+moon run cmd/laborbit -- report csv local/batch.json local/progress.json fixtures/receipts/a01.json fixtures/receipts/a02.json fixtures/receipts/a03.json fixtures/receipts/a04.json fixtures/receipts/a05.json fixtures/receipts/a06.json fixtures/progress/a04-recheck.json > local/classroom.csv
+```
+
+示例应显示就绪 3/6、未回报 1/6、开始 3/5、验证通过 2/5、完成 2/5。A04 的缺件在当前问题中影响 0 台，本课累计影响 1 台。当前状态以本轮最新回执为准，历史问题按课次、机房、课程及名单内的设备和原因去重。累计只覆盖输入文件，请同时保留初检和复检回执。学习人数从独立名单计算，无名单或空名单时不显示比例。
 
 ## 第一堂课如何演示
 
