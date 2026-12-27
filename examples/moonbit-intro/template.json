@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "course_id": "moonbit-intro",
+  "template_version": "1.0.0",
+  "resource_version": "starter-1",
+  "checks": [
+    {"key": "moon.version", "expected": "0.1.20261104", "required": true},
+    {"key": "workspace", "expected": "directory", "required": true},
+    {"key": "os", "expected": "Windows", "required": false}
+  ]
+}

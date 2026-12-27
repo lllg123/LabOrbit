@@ -1,4 +1,6 @@
 import {
+  "moonbitlang/async",
+  "moonbitlang/async/fs" @disk,
   "moonbitlang/core/env",
   "moonbitlang/core/json",
   "moonbitlang/x/fs",

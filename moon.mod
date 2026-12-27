@@ -13,5 +13,6 @@ preferred_target = "native"
 description = "Classroom lab inventory and course environment checks for MoonBit"
 
 import {
+  "moonbitlang/async@0.22.5",
   "moonbitlang/x@0.5.5",
 }

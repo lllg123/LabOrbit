@@ -12,7 +12,24 @@ pub(all) suberror InventoryError {
   InvalidInventory(String)
 }
 
+pub(all) suberror TemplateError {
+  InvalidTemplate(String)
+}
+
 // Types and methods
+#derive(@json.ToJson)
+pub struct CourseTemplate {
+  schema_version : Int32
+  course_id : String
+  template_version : String
+  resource_version : String
+  checks : ReadOnlyArray[Requirement]
+}
+pub fn CourseTemplate::export_json(Self) -> String
+pub fn CourseTemplate::new(String, String, String, String) -> Self raise TemplateError
+pub fn CourseTemplate::parse(String) -> Self raise TemplateError
+pub fn CourseTemplate::to_json(Self) -> @json.Json
+
 #derive(Eq, @json.FromJson, @json.ToJson)
 pub struct Device {
   device_id : String
@@ -32,6 +49,15 @@ pub struct Inventory {
 pub fn Inventory::devices(Self, room? : String) -> Array[Device]
 pub fn Inventory::new() -> Self
 pub fn Inventory::with_snapshot(Self, String) -> Self raise InventoryError
+
+#derive(@json.FromJson, @json.ToJson)
+pub struct Requirement {
+  key : String
+  expected : String
+  required : Bool
+}
+pub fn Requirement::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Requirement::to_json(Self) -> @json.Json
 
 #derive(Eq, @json.ToJson)
 pub struct Software {

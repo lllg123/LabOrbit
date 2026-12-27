@@ -1,5 +1,5 @@
 ///|
-test "no arguments and both help flags print usage" {
+async test "no arguments and both help flags print usage" {
   for args in [[], ["-h"], ["--help"]] {
     let (code, text) = run(args[:])
     assert_eq(code, 0)
@@ -8,7 +8,7 @@ test "no arguments and both help flags print usage" {
 }
 
 ///|
-test "reject unknown commands and trailing arguments" {
+async test "reject unknown commands and trailing arguments" {
   for args in [["missing"], ["--help", "extra"]] {
     let (code, _) = run(args[:])
     assert_eq(code, 2)
@@ -16,7 +16,7 @@ test "reject unknown commands and trailing arguments" {
 }
 
 ///|
-test "inventory requires a file and a valid optional room" {
+async test "inventory requires a file and a valid optional room" {
   for
     args in [
       ["inventory"],
@@ -31,7 +31,7 @@ test "inventory requires a file and a valid optional room" {
 }
 
 ///|
-test "a missing file is a data error with the failing path" {
+async test "a missing file is a data error with the failing path" {
   let (code, message) = run(["inventory", "missing-inventory-example.json"])
   assert_eq(code, 1)
   assert_true(message.contains("missing-inventory-example.json"))

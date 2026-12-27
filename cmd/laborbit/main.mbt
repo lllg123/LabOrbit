@@ -4,6 +4,9 @@ const HELP : String =
   #|
   #|Usage: laborbit [--help]
   #|       laborbit inventory [--room ROOM] FILE [FILE ...]
+  #|       laborbit template new COURSE VERSION RESOURCE_VERSION MOON_VERSION
+  #|       laborbit template validate FILE
+  #|       laborbit template publish FILE DIR
   #|  inventory     Merge UTF-8 JSON snapshots in order and print JSON
   #|  --room ROOM   Select one room after merging
   #|  -h, --help    Show this help
@@ -26,9 +29,22 @@ fn inventory(files : ArrayView[String], room : String?) -> (Int32, String) {
 }
 
 ///|
-fn run(args : ArrayView[String]) -> (Int32, String) {
+async fn run(args : ArrayView[String]) -> (Int32, String) {
   match args {
     [] | ["--help"] | ["-h"] => (0, HELP)
+    ["template", "new", course, version, resource, moon] => {
+      let template = @lab.CourseTemplate::new(course, version, resource, moon) catch {
+        @lab.InvalidTemplate(reason) => return (1, reason)
+      }
+      (0, template.export_json())
+    }
+    ["template", "validate", file] => {
+      let template = read_template(file) catch {
+        @lab.InvalidTemplate(reason) => return (1, reason)
+      }
+      (0, template.export_json())
+    }
+    ["template", "publish", file, dir] => publish_template(file, dir)
     ["inventory", "--room", room, .. files] => {
       if room.trim().is_empty() || room.has_prefix("-") {
         return (2, "Expected a room after --room.")
@@ -41,7 +57,7 @@ fn run(args : ArrayView[String]) -> (Int32, String) {
 }
 
 ///|
-fn main {
+async fn main {
   let (code, message) = run(@env.args()[1:])
   if code != 0 {
     eprintln(message)

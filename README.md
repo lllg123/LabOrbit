@@ -2,7 +2,7 @@
 
 LabOrbit 面向高校计算机实验课，帮助教师在开课前找出需要处理的座位，帮助学生在保留自己作业的同时恢复课程文件。首个使用场景是 MoonBit 入门课。
 
-**开发进度**　C03 已支持导入机房设备清单、更新软件快照和按机房查询。课程模板、实机探测、环境修复、AI 辅导与统计报表仍在规划中。
+**开发进度**　C04 已支持机房资产清单和课程模板的创建、校验与发布。实机探测、环境修复、AI 辅导与统计报表仍在规划中。
 
 ## 本地运行
 
@@ -48,6 +48,21 @@ moon run cmd/laborbit -- inventory --room A fixtures/room-a/base.json fixtures/r
 - `software` 是必填数组，每台设备上的软件名唯一。版本字段缺失或为 `null` 表示版本未知，输出时省略该字段。空数组表示本次没有软件记录。字符串字段不能为空或带首尾空白。
 
 在 MoonBit 中，可用 `Inventory::new()` 建立清单，调用 `with_snapshot(source)` 返回更新后的清单，再用 `devices(room="A")` 查询。可运行示例见[接口测试](inventory_test.mbt)。
+
+## 创建和发布课程模板
+
+可从[入门课模板](examples/moonbit-intro/template.json)开始，也可用第一条命令生成草稿。下例在仓库根目录执行，`local` 是不纳入 Git 的本地发布目录。
+
+```sh
+moon run cmd/laborbit -- template new moonbit-intro 1.0.0 starter-1 0.1.20261104
+moon run cmd/laborbit -- template validate examples/moonbit-intro/template.json
+mkdir local
+moon run cmd/laborbit -- template publish examples/moonbit-intro/template.json local
+```
+
+前两条命令向标准输出导出 JSON。发布命令在已有目录中独占创建 `moonbit-intro@1.0.0.json`。再次发布同一课程和版本会失败，修改内容后需另设 `template_version`。课程标识和两个版本字段限 1–80 个 ASCII 字母、数字、点、下划线或连字符，首尾不能是点。
+
+格式版本 `schema_version` 固定为 1，`resource_version` 单独标识配套资源。检查项按模板顺序排列，每个键只能出现一次，至少一项为必需项。示例要求 `moon.version` 精确匹配、`workspace` 是目录，建议 `os` 为 Windows。系统也可选 Linux 或 macOS。模板只描述要求，不接受可执行命令。
 
 ## 第一堂课如何演示
 

@@ -36,3 +36,5 @@ jobs:
         run: |
           moon run cmd/laborbit -- inventory --room A fixtures/room-a/base.json fixtures/room-a/update.json > "$RUNNER_TEMP/inventory.json"
           jq -e 'length == 6 and .[3].device_id == "pc-04" and .[3].software[0].version == "0.1.20261104"' "$RUNNER_TEMP/inventory.json"
+      - name: Validate the classroom template
+        run: moon run cmd/laborbit -- template validate examples/moonbit-intro/template.json
