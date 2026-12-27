@@ -7,6 +7,7 @@ const HELP : String =
   #|       laborbit template new COURSE VERSION RESOURCE_VERSION MOON_VERSION
   #|       laborbit template validate FILE
   #|       laborbit template publish FILE DIR
+  #|       laborbit probe DEVICE ROOM SEAT DIR
   #|  inventory     Merge UTF-8 JSON snapshots in order and print JSON
   #|  --room ROOM   Select one room after merging
   #|  -h, --help    Show this help
@@ -32,6 +33,13 @@ fn inventory(files : ArrayView[String], room : String?) -> (Int32, String) {
 async fn run(args : ArrayView[String]) -> (Int32, String) {
   match args {
     [] | ["--help"] | ["-h"] => (0, HELP)
+    ["probe", device, room, seat, dir] => {
+      let snapshot = @probe.collect(device, room, seat, dir) catch {
+        @lab.InvalidInventory(reason) => return (1, reason)
+        _ => return (1, "Cannot collect local facts.")
+      }
+      (0, snapshot.export_json())
+    }
     ["template", "new", course, version, resource, moon] => {
       let template = @lab.CourseTemplate::new(course, version, resource, moon) catch {
         @lab.InvalidTemplate(reason) => return (1, reason)

@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lllg123/laborbit/internal/probe"
+
+import {
+  "lllg123/laborbit",
+}
+
+// Values
+pub async fn collect(String, String, String, String) -> @laborbit.Snapshot
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

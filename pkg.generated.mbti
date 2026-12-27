@@ -50,6 +50,15 @@ pub fn Inventory::devices(Self, room? : String) -> Array[Device]
 pub fn Inventory::new() -> Self
 pub fn Inventory::with_snapshot(Self, String) -> Self raise InventoryError
 
+pub(all) enum MoonFact {
+  Available(String)
+  Missing
+  TimedOut
+  Unparseable
+  Failed
+}
+pub fn MoonFact::status(Self) -> String
+
 #derive(@json.FromJson, @json.ToJson)
 pub struct Requirement {
   key : String
@@ -58,6 +67,19 @@ pub struct Requirement {
 }
 pub fn Requirement::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
 pub fn Requirement::to_json(Self) -> @json.Json
+
+pub struct Snapshot {
+  device_id : String
+  room : String
+  seat : String
+  os : String
+  observed_at_ms : UInt64
+  moon : MoonFact
+  workspace : WorkspaceFact
+}
+pub fn Snapshot::export_json(Self) -> String
+pub fn Snapshot::new(device_id~ : String, room~ : String, seat~ : String, os~ : String, observed_at_ms~ : UInt64, moon~ : MoonFact, workspace~ : WorkspaceFact) -> Self raise InventoryError
+pub fn Snapshot::parse(String) -> Self raise InventoryError
 
 #derive(Eq, @json.ToJson)
 pub struct Software {
@@ -69,6 +91,14 @@ pub fn Software::from_json(@json.Json, @json.JsonPath) -> Self raise @json.JsonD
 pub fn Software::not_equal(Self, Self) -> Bool
 pub fn Software::to_json(Self) -> @json.Json
 pub impl @json.FromJson for Software
+
+pub(all) enum WorkspaceFact {
+  Directory
+  Missing
+  NotDirectory
+  Unknown
+}
+pub fn WorkspaceFact::status(Self) -> String
 
 // Type aliases
 

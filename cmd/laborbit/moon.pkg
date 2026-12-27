@@ -5,6 +5,7 @@ import {
   "moonbitlang/core/json",
   "moonbitlang/x/fs",
   "lllg123/laborbit" @lab,
+  "lllg123/laborbit/internal/probe",
 }
 
 pkgtype(kind: "executable")

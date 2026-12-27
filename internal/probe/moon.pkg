@@ -1,0 +1,8 @@
+import {
+  "lllg123/laborbit" @lab,
+  "moonbitlang/core/env",
+  "moonbitlang/async",
+  "moonbitlang/async/fs",
+  "moonbitlang/async/process",
+  "moonbitlang/async/os_error",
+}

@@ -38,3 +38,8 @@ jobs:
           jq -e 'length == 6 and .[3].device_id == "pc-04" and .[3].software[0].version == "0.1.20261104"' "$RUNNER_TEMP/inventory.json"
       - name: Validate the classroom template
         run: moon run cmd/laborbit -- template validate examples/moonbit-intro/template.json
+      - name: Compare probe output with the installed tool
+        run: |
+          moon run cmd/laborbit -- probe pc-01 A A01 . > "$RUNNER_TEMP/probe.json"
+          version=$(moon version | awk 'NR == 1 {print $2}')
+          jq -e --arg v "$version" 'length == 1 and .[0].os == "Linux" and .[0].moon_status == "ok" and .[0].software[0].version == $v and .[0].workspace_status == "directory"' "$RUNNER_TEMP/probe.json"

@@ -2,7 +2,7 @@
 
 LabOrbit 面向高校计算机实验课，帮助教师在开课前找出需要处理的座位，帮助学生在保留自己作业的同时恢复课程文件。首个使用场景是 MoonBit 入门课。
 
-**开发进度**　C04 已支持机房资产清单和课程模板的创建、校验与发布。实机探测、环境修复、AI 辅导与统计报表仍在规划中。
+**开发进度**　C05 已支持资产清单、课程模板和本机环境采集。模板对照、环境修复、AI 辅导与统计报表仍在规划中。
 
 ## 本地运行
 
@@ -63,6 +63,24 @@ moon run cmd/laborbit -- template publish examples/moonbit-intro/template.json l
 前两条命令向标准输出导出 JSON。发布命令在已有目录中独占创建 `moonbit-intro@1.0.0.json`。再次发布同一课程和版本会失败，修改内容后需另设 `template_version`。课程标识和两个版本字段限 1–80 个 ASCII 字母、数字、点、下划线或连字符，首尾不能是点。
 
 格式版本 `schema_version` 固定为 1，`resource_version` 单独标识配套资源。检查项按模板顺序排列，每个键只能出现一次，至少一项为必需项。示例要求 `moon.version` 精确匹配、`workspace` 是目录，建议 `os` 为 Windows。系统也可选 Linux 或 macOS。模板只描述要求，不接受可执行命令。
+
+## 采集本机环境
+
+按设备编号、机房、座位和工作目录传参。以下命令把当前目录作为实验工作目录，直接查看结果时可去掉重定向部分。
+
+```sh
+moon run cmd/laborbit -- probe pc-01 A A01 . > local/probe.json
+moon run cmd/laborbit -- inventory local/probe.json
+```
+
+`probe` 输出只含一条记录的 UTF-8 JSON 数组。系统字段为操作系统家族，`observed_at_ms` 是用十进制字符串表示的 Unix 毫秒时间。工作目录只检查是否为目录，不写入文件，也不记录路径。工具探测只运行固定的 `moon version`，从首行提取三段数字版本，超时设为 5 秒。
+
+| 字段 | 可用值 |
+|---|---|
+| `moon_status` | `ok`、`missing`、`timeout`、`unparseable`、`failed` |
+| `workspace_status` | `directory`、`missing`、`not_directory`、`unknown` |
+
+即使工具缺失也会导出快照。没有安装 MoonBit 的机器需直接运行已构建的 `laborbit` 可执行文件。资产查询只保留清单字段，且按设备整条替换。探测只采集 `moon`，因此请保留原始快照，避免把查询结果覆盖回完整的软件台账。
 
 ## 第一堂课如何演示
 
