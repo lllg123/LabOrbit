@@ -8,6 +8,8 @@ const HELP : String =
   #|       laborbit template validate FILE
   #|       laborbit template publish FILE DIR
   #|       laborbit probe DEVICE ROOM SEAT DIR
+  #|       laborbit pack TEMPLATE SOURCE STORE PATH [PATH ...]
+  #|       laborbit verify BUNDLE [DIRECTORY]
   #|       laborbit session SESSION TASK ROUND ROOM INVENTORY TEMPLATE
   #|       laborbit receipt SESSION_FILE SNAPSHOT
   #|       laborbit aggregate SESSION_FILE [RECEIPT ...]
@@ -41,6 +43,20 @@ fn inventory(files : ArrayView[String], room : String?) -> (Int32, String) {
 async fn run(args : ArrayView[String]) -> (Int32, String) {
   match args {
     [] | ["--help"] | ["-h"] => (0, HELP)
+    ["pack", template, source, store, .. paths] if !paths.is_empty() =>
+      (0, @bundle.pack(read_template(template), source, store, paths)) catch {
+        e => (1, e.to_string())
+      }
+    ["verify", file] | ["verify", file, _] =>
+      try {
+        let archive = @bundle.load(file)
+        if args.length() == 3 {
+          @bundle.verify_dir(archive, args[2])
+        }
+        (0, archive.manifest.stringify(indent=2))
+      } catch {
+        e => (1, e.to_string())
+      }
     ["session", ..]
     | ["receipt", ..]
     | ["aggregate", ..]

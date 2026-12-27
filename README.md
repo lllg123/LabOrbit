@@ -2,7 +2,7 @@
 
 LabOrbit 面向高校计算机实验课，帮助教师在开课前找出需要处理的座位，帮助学生在保留自己作业的同时恢复课程文件。首个使用场景是 MoonBit 入门课。
 
-**开发进度**　C07 已支持资产清单、课程模板、本机环境采集、单机自检和快照复查及机房汇总。环境修复、AI 辅导与统计报表仍在规划中。
+**开发进度**　C08 已支持资产清单、课程模板、本机环境采集、单机自检和快照复查、机房汇总和资源打包。环境修复、AI 辅导与统计报表仍在规划中。
 
 ## 本地运行
 
@@ -115,6 +115,17 @@ moon run cmd/laborbit -- aggregate-snapshots local/batch.json local/probe.json
 ```
 
 样例中 A04 模拟资源缺件，A06 只回报上次课。预期 5/6 回报，2/6 通过。按座位查看 `seats` 和 `issues`。同设备取最新时间，同一时刻优先保留失败。损坏文件列入 `damaged`，错班、旧轮次与版本不符列入 `ignored`。原始快照不带课次，后两条命令会将其绑定至所选批次，仅用于确定来自本轮的快照。跨轮次收集请保存并汇总已绑定的回执。
+
+## 打包和验证课程资源
+
+从已有的素材目录中逐个指定要发布的相对路径，避免打包构建缓存或学生文件。发布目录须已存在。
+
+```sh
+moon run cmd/laborbit -- pack examples/moonbit-intro/template.json examples/moonbit-intro/resources local moon.mod moon.pkg start.mbt start_test.mbt course.json
+moon run cmd/laborbit -- verify local/moonbit-intro@starter-1.bundle.json examples/moonbit-intro/resources
+```
+
+包内保存模板、文件大小、SHA-256 摘要及 Base64 编码的内容。单独执行 `verify BUNDLE` 校验包，指定目录时再核对清单内的文件。使用斜杠分隔路径，每段仅允许 ASCII 字母、数字、点、连字符和下划线，拒绝隐藏文件、符号链接和越界路径。相同课程及资源版本不可覆盖，新版请更新模板的资源版本。校验用于检测损坏，发布目录应由教师控制。
 
 ## 第一堂课如何演示
 

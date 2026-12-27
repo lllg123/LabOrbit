@@ -6,6 +6,11 @@ import {
 }
 
 // Values
+pub fn digest(Bytes) -> String
+
+pub fn text_digest(String) -> String
+
+pub fn validate_path(String) -> Unit raise
 
 // Errors
 pub(all) suberror InventoryError {
@@ -17,6 +22,18 @@ pub(all) suberror TemplateError {
 }
 
 // Types and methods
+pub struct Bundle {
+  template : CourseTemplate
+  manifest : @json.Json
+  digest : String
+  // private fields
+}
+pub fn Bundle::export_json(Self) -> String
+pub fn Bundle::file(Self, String) -> Bytes raise
+pub fn Bundle::new(CourseTemplate, Map[String, Bytes]) -> Self raise
+pub fn Bundle::parse(String) -> Self raise
+pub fn Bundle::paths(Self) -> Array[String]
+
 #derive(@json.ToJson)
 pub struct CheckResult {
   key : String

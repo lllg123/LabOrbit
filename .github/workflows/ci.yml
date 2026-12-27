@@ -55,3 +55,7 @@ jobs:
         run: |
           moon run cmd/laborbit -- session intro first 1 A fixtures/room-a/base.json examples/moonbit-intro/template.json > "$RUNNER_TEMP/session.json"
           moon run cmd/laborbit -- aggregate "$RUNNER_TEMP/session.json" fixtures/receipts/*.json | jq -e '.total == 6 and .reported == 5 and .counts == {"pass":2,"fail":2,"unknown":1,"unreported":1}'
+      - name: Package and verify starter
+        run: |
+          moon run cmd/laborbit -- pack examples/moonbit-intro/template.json examples/moonbit-intro/resources "$RUNNER_TEMP" moon.mod moon.pkg start.mbt start_test.mbt course.json
+          moon run cmd/laborbit -- verify "$RUNNER_TEMP/moonbit-intro@starter-1.bundle.json" examples/moonbit-intro/resources

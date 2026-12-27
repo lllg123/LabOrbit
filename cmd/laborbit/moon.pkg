@@ -1,4 +1,5 @@
 import {
+  "lllg123/laborbit/internal/bundle",
   "moonbitlang/async",
   "moonbitlang/async/fs" @disk,
   "moonbitlang/core/env",

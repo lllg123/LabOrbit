@@ -1,0 +1,21 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lllg123/laborbit/internal/bundle"
+
+import {
+  "lllg123/laborbit",
+}
+
+// Values
+pub async fn load(String) -> @laborbit.Bundle
+
+pub async fn pack(@laborbit.CourseTemplate, String, String, ArrayView[String]) -> String
+
+pub async fn verify_dir(@laborbit.Bundle, String) -> Unit
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
