@@ -60,6 +60,17 @@ pub fn CourseTemplate::new(String, String, String, String) -> Self raise Templat
 pub fn CourseTemplate::parse(String) -> Self raise TemplateError
 pub fn CourseTemplate::to_json(Self) -> @json.Json
 
+#derive(@json.ToJson)
+pub struct Delivery {
+  session : Session
+  bundle_digest : String
+}
+pub fn Delivery::id(Self) -> String
+pub fn Delivery::parse(String) -> Self raise
+pub fn Delivery::reply(Self, String, String, String) -> @json.Json
+pub fn Delivery::summary(Self, Map[String, String]) -> @json.Json
+pub fn Delivery::to_json(Self) -> @json.Json
+
 #derive(Eq, @json.FromJson, @json.ToJson)
 pub struct Device {
   device_id : String
@@ -126,6 +137,7 @@ pub struct Session {
 }
 pub fn Session::aggregate(Self, Map[String, String]) -> @json.Json
 pub fn Session::parse(String) -> Self raise
+pub fn Session::pin(Self, Bundle) -> Delivery raise
 pub fn Session::receipt(Self, Snapshot) -> @json.Json raise
 pub fn Session::to_json(Self) -> @json.Json
 

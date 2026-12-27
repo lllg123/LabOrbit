@@ -1,0 +1,11 @@
+import {
+  "moonbitlang/core/json",
+  "lllg123/laborbit" @lab,
+  "lllg123/laborbit/internal/bundle",
+  "moonbitlang/async/fs",
+  "moonbitlang/core/env",
+}
+
+import {
+  "moonbitlang/async",
+} for "wbtest"

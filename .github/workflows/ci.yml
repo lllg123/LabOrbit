@@ -59,3 +59,12 @@ jobs:
         run: |
           moon run cmd/laborbit -- pack examples/moonbit-intro/template.json examples/moonbit-intro/resources "$RUNNER_TEMP" moon.mod moon.pkg start.mbt start_test.mbt course.json
           moon run cmd/laborbit -- verify "$RUNNER_TEMP/moonbit-intro@starter-1.bundle.json" examples/moonbit-intro/resources
+      - name: Publish and claim the pinned task
+        run: |
+          bundle="$RUNNER_TEMP/moonbit-intro@starter-1.bundle.json"
+          task="$RUNNER_TEMP/intro@first@1.task.json"
+          moon run cmd/laborbit -- publish "$RUNNER_TEMP/session.json" "$bundle" "$RUNNER_TEMP"
+          moon run cmd/laborbit -- claim "$task" "$bundle" pc-01 "$RUNNER_TEMP/pc01" > "$RUNNER_TEMP/reply.json"
+          moon run cmd/laborbit -- deliveries "$task" "$RUNNER_TEMP/reply.json" | jq -e '.counts == {"pending":5,"received":1,"failed":0}'
+          active=$(jq -r '.[-1]' "$RUNNER_TEMP/pc01/current.json")
+          moon run cmd/laborbit -- verify "$bundle" "$RUNNER_TEMP/pc01/$active/resources"

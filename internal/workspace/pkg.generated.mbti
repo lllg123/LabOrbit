@@ -1,0 +1,18 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lllg123/laborbit/internal/workspace"
+
+import {
+  "lllg123/laborbit",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub async fn claim(@laborbit.Delivery, String, String, String) -> @json.Json
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

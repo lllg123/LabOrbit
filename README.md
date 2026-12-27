@@ -2,7 +2,7 @@
 
 LabOrbit 面向高校计算机实验课，帮助教师在开课前找出需要处理的座位，帮助学生在保留自己作业的同时恢复课程文件。首个使用场景是 MoonBit 入门课。
 
-**开发进度**　C08 已支持资产清单、课程模板、本机环境采集、单机自检和快照复查、机房汇总和资源打包。环境修复、AI 辅导与统计报表仍在规划中。
+**开发进度**　C09 已支持资产清单、课程模板、环境自检、机房汇总、资源打包和按座位领取。自动运行示例、环境修复、AI 辅导与教学统计仍在规划中。
 
 ## 本地运行
 
@@ -126,6 +126,20 @@ moon run cmd/laborbit -- verify local/moonbit-intro@starter-1.bundle.json exampl
 ```
 
 包内保存模板、文件大小、SHA-256 摘要及 Base64 编码的内容。单独执行 `verify BUNDLE` 校验包，指定目录时再核对清单内的文件。使用斜杠分隔路径，每段仅允许 ASCII 字母、数字、点、连字符和下划线，拒绝隐藏文件、符号链接和越界路径。相同课程及资源版本不可覆盖，新版请更新模板的资源版本。校验用于检测损坏，发布目录应由教师控制。
+
+## 发布任务、学生领取与回报
+
+沿用前面生成的批次和资源包。教师执行第一条命令并将任务文件和对应资源包放在只读共享目录。学生执行第二条，将回执交给教师。最后一条在教师端汇总，示例中 1 台已领取、5 台未领取。
+
+```sh
+moon run cmd/laborbit -- publish local/batch.json local/moonbit-intro@starter-1.bundle.json local
+moon run cmd/laborbit -- claim local/intro@first@1.task.json local/moonbit-intro@starter-1.bundle.json pc-01 local/pc-01 > local/pc01.json
+moon run cmd/laborbit -- deliveries local/intro@first@1.task.json local/pc01.json
+```
+
+任务固定完整模板、资源包摘要和目标座位。按课次、任务、轮次独占发布。每台机器为每门课使用单独的受管目录，同一目录内依次领取。复制和校验完成后更新 `current.json`，其数组末项是当前版本的目录名。该目录内含 `template.json` 和 `resources/`。学生作业应另存。重复领取会核验已装内容，旧任务再次到达不会切回旧版。中断可能留下未启用的暂存目录。
+
+命令生成领取回执即返回 0，查看 `status` 区分 `received`、`failed` 和非目标设备的 `skipped`。教师端将未回报列为 `pending`，同一任务成功回执优先，损坏、非目标或其他任务的回执列入 `rejected`。领取统计与环境检查结果分别计算。
 
 ## 第一堂课如何演示
 
