@@ -2,7 +2,7 @@
 
 LabOrbit 面向高校计算机实验课，帮助教师在开课前找出需要处理的座位，帮助学生在保留自己作业的同时恢复课程文件。首个使用场景是 MoonBit 入门课。
 
-**开发进度**　C12 已支持资产清单、课程模板、环境自检、机房汇总、资源打包、按座位领取、示例验证、受管文件恢复和离线错误解释。AI 辅导与教学统计仍在规划中。
+**开发进度**　C13 已支持资产清单、课程模板、环境自检、机房汇总、资源打包、按座位领取、示例验证、受管文件恢复、离线错误解释和可选 AI 辅导。教学统计仍在规划中。
 
 ## 本地运行
 
@@ -177,6 +177,17 @@ moon run cmd/laborbit -- explain fixtures/errors/timeout.json compile_error
 ```
 
 每项提示包含原因、验证步骤和求助条件。版本一致时先查错误位置，版本不符时核对工具链，证据不足时先补充版本信息。此命令只读取结构化报告，不解析学生源码或原始日志，不联网、不执行修复，也不改变设备就绪结果。
+
+## 自愿使用 AI 辅导
+
+默认只预览，`explain` 始终离线。使用兼容 Chat Completions 的服务时，在当前终端配置 `LABORBIT_AI_URL`（完整 HTTPS 地址，本机测试也支持 `http://127.0.0.1:端口/路径`）、`LABORBIT_AI_MODEL` 和 `LABORBIT_AI_KEY`。密钥仅用于认证请求头，请勿写入地址或报告。
+
+```sh
+moon run cmd/laborbit -- tutor fixtures/errors/mismatch.json
+moon run cmd/laborbit -- tutor fixtures/errors/mismatch.json --confirm PREVIEW_DIGEST
+```
+
+第一条显示目标地址、请求正文和本地建议。检查内容后，愿意发送才将第二条的 `PREVIEW_DIGEST` 替换为本次预览中的 `confirm` 值。地址、模型或正文变动会使原确认码失效。只取允许的错误码、课程要求和版本信息，不附设备编号、学生标识、代码或原始日志。缺少密钥、超时或服务异常时读 `local` 中的离线说明。模型回答仅显示，请自行验证。
 
 ## 第一堂课如何演示
 

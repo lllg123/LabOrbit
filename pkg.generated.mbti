@@ -12,6 +12,8 @@ pub fn digest(Bytes) -> String
 
 pub fn text_digest(String) -> String
 
+pub fn tutor_body(String, String) -> @json.Json raise
+
 pub fn validate_path(String) -> Unit raise
 
 // Errors

@@ -91,3 +91,5 @@ jobs:
           moon run cmd/laborbit -- explain fixtures/errors/matched.json compile_error | jq -e '.guidance[0].verify | contains("行号")'
           moon run cmd/laborbit -- explain fixtures/errors/mismatch.json compile_error | jq -e '.guidance[0].cause | contains("0.1.20260901")'
           moon run cmd/laborbit -- explain fixtures/errors/timeout.json compile_error | jq -e '.guidance[0].cause | contains("未确定")'
+      - name: Preview without credentials
+        run: moon run cmd/laborbit -- tutor fixtures/errors/mismatch.json | jq -e '.mode == "preview" and .local.mode == "offline"'

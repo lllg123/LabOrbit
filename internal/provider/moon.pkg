@@ -1,0 +1,10 @@
+import {
+  "lllg123/laborbit" @lab,
+  "moonbitlang/async",
+  "moonbitlang/async/http",
+  "moonbitlang/core/json",
+}
+
+import {
+  "moonbitlang/async/socket",
+} for "wbtest"
