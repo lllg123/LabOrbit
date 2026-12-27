@@ -1,0 +1,82 @@
+[
+  {
+    "session_id": "intro",
+    "task_id": "first",
+    "course_id": "moonbit-intro",
+    "room": "A",
+    "student_id": "s01",
+    "seat": "A01",
+    "exercise": "twice",
+    "kind": "start"
+  },
+  {
+    "session_id": "intro",
+    "task_id": "first",
+    "course_id": "moonbit-intro",
+    "room": "A",
+    "student_id": "s01",
+    "seat": "A04",
+    "exercise": "twice",
+    "kind": "verified"
+  },
+  {
+    "session_id": "intro",
+    "task_id": "first",
+    "course_id": "moonbit-intro",
+    "room": "A",
+    "student_id": "s01",
+    "seat": "A04",
+    "exercise": "twice",
+    "kind": "complete"
+  },
+  {
+    "session_id": "intro",
+    "task_id": "first",
+    "course_id": "moonbit-intro",
+    "room": "A",
+    "student_id": "s01",
+    "seat": "A04",
+    "exercise": "twice",
+    "kind": "complete"
+  },
+  {
+    "session_id": "intro",
+    "task_id": "first",
+    "course_id": "moonbit-intro",
+    "room": "A",
+    "student_id": "s02",
+    "seat": "A02",
+    "exercise": "twice",
+    "kind": "start"
+  },
+  {
+    "session_id": "intro",
+    "task_id": "first",
+    "course_id": "moonbit-intro",
+    "room": "A",
+    "student_id": "s02",
+    "seat": "A02",
+    "exercise": "twice",
+    "kind": "verified"
+  },
+  {
+    "session_id": "intro",
+    "task_id": "first",
+    "course_id": "moonbit-intro",
+    "room": "A",
+    "student_id": "s02",
+    "seat": "A02",
+    "exercise": "twice",
+    "kind": "complete"
+  },
+  {
+    "session_id": "intro",
+    "task_id": "first",
+    "course_id": "moonbit-intro",
+    "room": "A",
+    "student_id": "s03",
+    "seat": "A01",
+    "exercise": "twice",
+    "kind": "start"
+  }
+]

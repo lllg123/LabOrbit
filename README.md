@@ -2,7 +2,7 @@
 
 LabOrbit 面向高校计算机实验课，帮助教师在开课前找出需要处理的座位，帮助学生在保留自己作业的同时恢复课程文件。首个使用场景是 MoonBit 入门课。
 
-**开发进度**　C13 已支持资产清单、课程模板、环境自检、机房汇总、资源打包、按座位领取、示例验证、受管文件恢复、离线错误解释和可选 AI 辅导。教学统计仍在规划中。
+**开发进度**　C14 已支持资产清单、课程模板、环境自检、机房汇总、资源打包、按座位领取、示例验证、受管文件恢复、离线错误解释和可选 AI 辅导。已支持独立的练习检查点统计。
 
 ## 本地运行
 
@@ -188,6 +188,19 @@ moon run cmd/laborbit -- tutor fixtures/errors/mismatch.json --confirm PREVIEW_D
 ```
 
 第一条显示目标地址、请求正文和本地建议。检查内容后，愿意发送才将第二条的 `PREVIEW_DIGEST` 替换为本次预览中的 `confirm` 值。地址、模型或正文变动会使原确认码失效。只取允许的错误码、课程要求和版本信息，不附设备编号、学生标识、代码或原始日志。缺少密钥、超时或服务异常时读 `local` 中的离线说明。模型回答仅显示，请自行验证。
+
+## 按匿名学习编号记录进度
+
+每个事件记录批次、指定练习、匿名编号、当时的座位和检查点。以下示例中，`twice` 是练习标识。练习验证由教师或课程验证程序完成，`event` 只记录结果。不要使用真实姓名或学号。
+
+```sh
+moon run cmd/laborbit -- event local/batch.json twice s01 A01 start
+moon run cmd/laborbit -- event local/batch.json twice s01 A04 verified
+moon run cmd/laborbit -- event local/batch.json twice s01 A04 complete
+moon run cmd/laborbit -- progress local/batch.json twice fixtures/progress/roster.json fixtures/progress/events.json > local/progress.json
+```
+
+前三条各输出一个事件，可另存成文件。最后一条读取合成样例，也可传入多份单事件或数组文件。课次、任务和练习相同时，按匿名编号合并，不要求座位相同。收到开始、验证通过和完成三项证据才计为完成。教师示例通过不计入学生进度。名单为 JSON 字符串数组，传 `-` 表示没有名单，此时 `total` 为 null，只报人数。
 
 ## 第一堂课如何演示
 

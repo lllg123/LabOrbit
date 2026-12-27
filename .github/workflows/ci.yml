@@ -93,3 +93,7 @@ jobs:
           moon run cmd/laborbit -- explain fixtures/errors/timeout.json compile_error | jq -e '.guidance[0].cause | contains("未确定")'
       - name: Preview without credentials
         run: moon run cmd/laborbit -- tutor fixtures/errors/mismatch.json | jq -e '.mode == "preview" and .local.mode == "offline"'
+      - name: Count learners across seat changes
+        run: |
+          moon run cmd/laborbit -- progress "$RUNNER_TEMP/session.json" twice fixtures/progress/roster.json fixtures/progress/events.json > "$RUNNER_TEMP/progress.json"
+          jq -e '.total == 5 and .started == 3 and .verified == 2 and .completed == 2' "$RUNNER_TEMP/progress.json"

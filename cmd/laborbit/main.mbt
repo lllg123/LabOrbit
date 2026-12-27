@@ -16,6 +16,8 @@ const HELP : String =
   #|       laborbit repair TASK_FILE BUNDLE DEVICE WORKSPACE [--confirm]
   #|       laborbit explain REPORT [EXERCISE_ERROR_CODE]
   #|       laborbit tutor REPORT [--confirm PREVIEW_DIGEST]
+  #|       laborbit event SESSION EXERCISE STUDENT SEAT start|verified|complete
+  #|       laborbit progress SESSION EXERCISE ROSTER_OR_DASH [EVENT ...]
   #|       laborbit deliveries TASK_FILE [REPLY ...]
   #|       laborbit session SESSION TASK ROUND ROOM INVENTORY TEMPLATE
   #|       laborbit receipt SESSION_FILE SNAPSHOT
@@ -50,6 +52,10 @@ fn inventory(files : ArrayView[String], room : String?) -> (Int32, String) {
 async fn run(args : ArrayView[String]) -> (Int32, String) {
   match args {
     [] | ["--help"] | ["-h"] => (0, HELP)
+    ["event", ..] | ["progress", ..] =>
+      progress_command(args) catch {
+        e => (1, e.to_string())
+      }
     ["tutor", file] | ["tutor", file, "--confirm", _] =>
       try {
         let answer = @provider.tutor(

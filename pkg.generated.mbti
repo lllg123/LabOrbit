@@ -141,8 +141,10 @@ pub struct Session {
   targets : ReadOnlyArray[Target]
 }
 pub fn Session::aggregate(Self, Map[String, String]) -> @json.Json
+pub fn Session::event(Self, String, String, String, String) -> @json.Json raise
 pub fn Session::parse(String) -> Self raise
 pub fn Session::pin(Self, Bundle) -> Delivery raise
+pub fn Session::progress(Self, String, String?, Array[String]) -> @json.Json raise
 pub fn Session::receipt(Self, Snapshot) -> @json.Json raise
 pub fn Session::starter_receipt(Self, Snapshot, String, String) -> @json.Json raise
 pub fn Session::to_json(Self) -> @json.Json
