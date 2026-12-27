@@ -1,0 +1,13 @@
+name = "lllg123/laborbit"
+
+version = "0.1.0"
+
+readme = "README.md"
+
+repository = "https://github.com/lllg123/LabOrbit"
+
+keywords = [ "education", "lab", "inventory" ]
+
+preferred_target = "native"
+
+description = "Classroom lab inventory and course environment checks for MoonBit"

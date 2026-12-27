@@ -1,0 +1,10 @@
+/_build/
+/target/
+/.mooncakes/
+/.moonagent/
+/local/
+.env
+.env.*
+*.log
+Thumbs.db
+.DS_Store

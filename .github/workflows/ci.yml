@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- '0.10.20+65efd5b93'
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - run: moon version --all
+      - run: moon fmt --check
+      - run: moon check --target native --deny-warn
+      - run: moon test --target native --deny-warn
+      - run: moon build --target native --deny-warn
+      - name: Verify generated interfaces
+        run: |
+          moon info
+          git diff --exit-code
+      - name: Check help
+        run: moon run cmd/laborbit -- --help | grep -F 'Usage: laborbit'

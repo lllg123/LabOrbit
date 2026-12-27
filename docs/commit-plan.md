@@ -156,7 +156,8 @@ git diff --check
 
 | 计划编号 | 实际提交 | 日期 | 验证证据 | 遗留事项 |
 |---|---|---|---|---|
-| C01 | `docs: define the first MoonBit lab session` | 2026-12-27 | 已核对三类角色、六座位初检和恢复复检结果 | 待建立可执行入口 |
+| C01 | `bb5790e` | 2026-12-27 | 已核对三类角色、六座位初检和恢复复检结果 | 课堂流程待实现 |
+| C02 | `chore: bootstrap the MoonBit module and CI` | 2026-12-27 | Native 检查、构建、2 个 CLI 测试和帮助输出通过 | 待导入设备清单 |
 
 ## 六、后续课程扩展
 

@@ -2,7 +2,20 @@
 
 LabOrbit 面向高校计算机实验课，帮助教师在开课前找出需要处理的座位，帮助学生在保留自己作业的同时恢复课程文件。首个使用场景是 MoonBit 入门课。
 
-**开发进度**　C01 已明确课堂流程和验收样例。下表描述计划中的体验，当前尚无可执行程序。
+**开发进度**　C02 已提供原生 CLI 的帮助入口和持续集成。下表的教学流程仍在规划中。
+
+## 本地运行
+
+安装 MoonBit 工具链和可用的原生 C 编译器后，在仓库根目录运行以下命令。本地验证使用 MoonBit 编译器 `0.10.20+65efd5b93`。
+
+```sh
+moon check --target native
+moon test --target native
+moon build --target native
+moon run cmd/laborbit -- --help
+```
+
+不传参数或传入 `-h`、`--help` 均会打印帮助。无效参数返回退出码 2。
 
 ## 第一堂课如何演示
 
