@@ -1,0 +1,25 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "lllg123/laborbit/internal/runner"
+
+import {
+  "lllg123/laborbit",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub async fn open(String, String, String, String) -> Context
+
+// Errors
+
+// Types and methods
+pub struct Context {
+  task : @laborbit.Delivery
+  archive : @laborbit.Bundle
+  target : @laborbit.Target
+  dir : String
+}
+pub async fn Context::run(Self) -> @json.Json
+
+// Type aliases
+
+// Traits

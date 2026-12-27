@@ -12,6 +12,7 @@ const HELP : String =
   #|       laborbit verify BUNDLE [DIRECTORY]
   #|       laborbit publish SESSION_FILE BUNDLE STORE
   #|       laborbit claim TASK_FILE BUNDLE DEVICE WORKSPACE
+  #|       laborbit starter TASK_FILE BUNDLE DEVICE WORKSPACE --confirm
   #|       laborbit deliveries TASK_FILE [REPLY ...]
   #|       laborbit session SESSION TASK ROUND ROOM INVENTORY TEMPLATE
   #|       laborbit receipt SESSION_FILE SNAPSHOT
@@ -46,6 +47,13 @@ fn inventory(files : ArrayView[String], room : String?) -> (Int32, String) {
 async fn run(args : ArrayView[String]) -> (Int32, String) {
   match args {
     [] | ["--help"] | ["-h"] => (0, HELP)
+    ["starter", task, file, device, root, "--confirm"] =>
+      try {
+        let context = @runner.open(task, file, device, root)
+        (0, context.run().stringify(indent=2))
+      } catch {
+        e => (1, e.to_string())
+      }
     ["publish", ..] | ["claim", ..] | ["deliveries", ..] =>
       delivery_command(args) catch {
         e => (1, "Delivery error: " + e.to_string())

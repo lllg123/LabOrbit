@@ -68,3 +68,6 @@ jobs:
           moon run cmd/laborbit -- deliveries "$task" "$RUNNER_TEMP/reply.json" | jq -e '.counts == {"pending":5,"received":1,"failed":0}'
           active=$(jq -r '.[-1]' "$RUNNER_TEMP/pc01/current.json")
           moon run cmd/laborbit -- verify "$bundle" "$RUNNER_TEMP/pc01/$active/resources"
+          moon run cmd/laborbit -- starter "$task" "$bundle" pc-01 "$RUNNER_TEMP/pc01" --confirm > "$RUNNER_TEMP/starter.json"
+          jq -e '.status == "pass" and .starter_reason == "passed"' "$RUNNER_TEMP/starter.json"
+          moon run cmd/laborbit -- aggregate "$RUNNER_TEMP/session.json" "$RUNNER_TEMP/starter.json" | jq -e '.counts.pass == 1'

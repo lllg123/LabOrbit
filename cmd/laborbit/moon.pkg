@@ -1,4 +1,5 @@
 import {
+  "lllg123/laborbit/internal/runner",
   "lllg123/laborbit/internal/workspace",
   "lllg123/laborbit/internal/bundle",
   "moonbitlang/async",

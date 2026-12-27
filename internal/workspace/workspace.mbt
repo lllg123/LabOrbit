@@ -1,5 +1,5 @@
 ///|
-async fn stage(archive : @lab.Bundle, dir : String) -> Unit {
+pub async fn stage(archive : @lab.Bundle, dir : String) -> Unit {
   @fs.mkdir(dir)
   let assets = dir + "/resources"
   @fs.mkdir(assets)
@@ -26,7 +26,7 @@ async fn stage(archive : @lab.Bundle, dir : String) -> Unit {
 }
 
 ///|
-async fn verify(archive : @lab.Bundle, dir : String) -> Unit {
+pub async fn verify(archive : @lab.Bundle, dir : String) -> Unit {
   guard @fs.kind(dir, follow_symlink=false) == Directory &&
     @fs.kind(dir + "/resources", follow_symlink=false) == Directory &&
     @fs.kind(dir + "/template.json", follow_symlink=false) == Regular &&

@@ -2,7 +2,7 @@
 
 LabOrbit 面向高校计算机实验课，帮助教师在开课前找出需要处理的座位，帮助学生在保留自己作业的同时恢复课程文件。首个使用场景是 MoonBit 入门课。
 
-**开发进度**　C09 已支持资产清单、课程模板、环境自检、机房汇总、资源打包和按座位领取。自动运行示例、环境修复、AI 辅导与教学统计仍在规划中。
+**开发进度**　C10 已支持资产清单、课程模板、环境自检、机房汇总、资源打包、按座位领取和示例验证。环境修复、AI 辅导与教学统计仍在规划中。
 
 ## 本地运行
 
@@ -101,7 +101,7 @@ moon run cmd/laborbit -- check examples/moonbit-intro/template.json examples/moo
 | 建议项不匹配或无法核实 | 单项显示 `warning`，计入 `warning_count` |
 | 所有必需项符合 | `pass`，可能仍有建议项告警 |
 
-命令成功生成报告时退出码为 0，自动化流程应读取 JSON 的 `status`。当前只验证模板中列出的环境要求，资源完整性和示例项目能否运行分别由 C08、C10 实现。
+命令成功生成报告时退出码为 0，自动化流程应读取 JSON 的 `status`。当前只验证模板中列出的环境要求，请用 `starter` 同时验证资源完整性和示例运行。
 
 ## 机房批次与回执
 
@@ -140,6 +140,19 @@ moon run cmd/laborbit -- deliveries local/intro@first@1.task.json local/pc01.jso
 任务固定完整模板、资源包摘要和目标座位。按课次、任务、轮次独占发布。每台机器为每门课使用单独的受管目录，同一目录内依次领取。复制和校验完成后更新 `current.json`，其数组末项是当前版本的目录名。该目录内含 `template.json` 和 `resources/`。学生作业应另存。重复领取会核验已装内容，旧任务再次到达不会切回旧版。中断可能留下未启用的暂存目录。
 
 命令生成领取回执即返回 0，查看 `status` 区分 `received`、`failed` 和非目标设备的 `skipped`。教师端将未回报列为 `pending`，同一任务成功回执优先，损坏、非目标或其他任务的回执列入 `rejected`。领取统计与环境检查结果分别计算。
+
+## 在独立副本中验证教师示例
+
+沿用领取步骤生成的任务和工作目录。确认教师资源来源可信后执行以下命令。
+
+```sh
+moon run cmd/laborbit -- starter local/intro@first@1.task.json local/moonbit-intro@starter-1.bundle.json pc-01 local/pc-01 --confirm > local/starter.json
+moon run cmd/laborbit -- aggregate local/batch.json local/starter.json
+```
+
+命令核对当前任务、本机环境及受管资源，然后从已校验的包还原临时副本，依次运行 `moon check` 和 `moon test`，每步限时 60 秒。副本隔离构建文件，执行权限仍为当前用户。复用 `examples/moonbit-intro/resources` 中的起始项目。缺少确认参数时不运行。
+
+报告保留 `checks`、执行阶段 `stage` 和原因码 `starter_reason`，不包含原始日志。示例失败时总状态为 `fail`，超时或无法执行时为 `unknown`。请使用此回执统计完整就绪情况，旧版 `receipt` 仅反映环境检查。
 
 ## 第一堂课如何演示
 

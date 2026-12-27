@@ -1,0 +1,10 @@
+import {
+  "lllg123/laborbit" @lab,
+  "lllg123/laborbit/internal/bundle",
+  "lllg123/laborbit/internal/probe",
+  "lllg123/laborbit/internal/workspace",
+  "moonbitlang/async",
+  "moonbitlang/async/fs",
+  "moonbitlang/async/process",
+  "moonbitlang/core/json",
+}
