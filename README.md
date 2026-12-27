@@ -2,7 +2,7 @@
 
 LabOrbit 面向高校计算机实验课，帮助教师在开课前找出需要处理的座位，帮助学生在保留自己作业的同时恢复课程文件。首个使用场景是 MoonBit 入门课。
 
-**开发进度**　C11 已支持资产清单、课程模板、环境自检、机房汇总、资源打包、按座位领取、示例验证和受管文件恢复。AI 辅导与教学统计仍在规划中。
+**开发进度**　C12 已支持资产清单、课程模板、环境自检、机房汇总、资源打包、按座位领取、示例验证、受管文件恢复和离线错误解释。AI 辅导与教学统计仍在规划中。
 
 ## 本地运行
 
@@ -164,6 +164,19 @@ moon run cmd/laborbit -- repair local/intro@first@1.task.json local/moonbit-intr
 ```
 
 只处理当前任务的模板和文件清单。学生练习请另存，避免直接编辑受管文件。预览不写盘，确认后按当时的差异执行。先备份被替换的文件，再补齐缺件并复检。成功时返回 `repaired` 和备份目录名，按 `plan.json` 的零起始下标对应 `old-N`。复检失败时恢复原内容并撤销新增文件，返回 `rolled_back`。文件已一致时返回 `unchanged`。系统依赖异常时请联系管理员。恢复期间请勿同时领取或编辑文件，断电或进程被强制终止后需人工检查备份。
+
+## 离线解释错误
+
+`explain` 读取含 `checks` 的单机自检报告或教师示例回执。第二个参数可单独指定学生练习的错误码，例如 `compile_error`、`dependency_conflict`、`test_failed` 或 `run_timeout`。以下三份合成报告展示相同编译错误在不同版本证据下的处理建议。
+
+```sh
+moon run cmd/laborbit -- explain local/starter.json
+moon run cmd/laborbit -- explain fixtures/errors/matched.json compile_error
+moon run cmd/laborbit -- explain fixtures/errors/mismatch.json compile_error
+moon run cmd/laborbit -- explain fixtures/errors/timeout.json compile_error
+```
+
+每项提示包含原因、验证步骤和求助条件。版本一致时先查错误位置，版本不符时核对工具链，证据不足时先补充版本信息。此命令只读取结构化报告，不解析学生源码或原始日志，不联网、不执行修复，也不改变设备就绪结果。
 
 ## 第一堂课如何演示
 

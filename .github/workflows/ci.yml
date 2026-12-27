@@ -86,3 +86,8 @@ jobs:
           cmp "$assets/start.mbt" "$RUNNER_TEMP/expected.mbt"
           test "$(cat "$assets/exercise.txt")" = "my work"
           moon run cmd/laborbit -- repair "$task" "$bundle" pc-01 "$root" --confirm | jq -e '.status == "unchanged"'
+      - name: Explain the same exercise error with different evidence
+        run: |
+          moon run cmd/laborbit -- explain fixtures/errors/matched.json compile_error | jq -e '.guidance[0].verify | contains("行号")'
+          moon run cmd/laborbit -- explain fixtures/errors/mismatch.json compile_error | jq -e '.guidance[0].cause | contains("0.1.20260901")'
+          moon run cmd/laborbit -- explain fixtures/errors/timeout.json compile_error | jq -e '.guidance[0].cause | contains("未确定")'

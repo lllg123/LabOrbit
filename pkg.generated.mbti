@@ -6,6 +6,8 @@ import {
 }
 
 // Values
+pub fn diagnose(String, error_code? : String) -> @json.Json raise
+
 pub fn digest(Bytes) -> String
 
 pub fn text_digest(String) -> String

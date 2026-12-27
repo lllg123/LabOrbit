@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "key": "moon.version",
+      "expected": "0.1.20261104",
+      "actual": "0.1.20261104",
+      "status": "pass",
+      "reason": "matched"
+    }
+  ]
+}

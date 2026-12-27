@@ -1,0 +1,12 @@
+{
+  "status": "unknown",
+  "checks": [
+    {
+      "key": "moon.version",
+      "expected": "0.1.20261104",
+      "actual": "timeout",
+      "status": "unknown",
+      "reason": "moon_timeout"
+    }
+  ]
+}
