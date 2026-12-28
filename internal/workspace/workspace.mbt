@@ -54,7 +54,9 @@ async fn activate(
     []
   }
   guard @env.rand(16) is Some(random) else { fail("missing random source") }
-  let nonce = @lab.digest(random)
+  // Keep the 128-bit temporary name shorter than the installed task ID.
+  // Windows may reject a deeply nested staging directory before file writes.
+  let nonce = @lab.digest(random)[:32].to_owned()
   if @fs.exists(installed) {
     verify(archive, installed)
     if history.contains(id) {

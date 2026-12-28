@@ -1,8 +1,12 @@
 ///|
 /// Drive the actual native CLI. Keep all mutable files inside a fresh run.
 async fn cli(args : Array[String]) -> String {
-  let suffix = if @async.platform is Windows { ".exe" } else { "" }
-  let bin = "_build/native/debug/build/cmd/laborbit/laborbit" + suffix
+  let base = "_build/native/debug/build/cmd/laborbit/laborbit"
+  let bin = if @async.platform is Windows || !@fs.exists(base) {
+    base + ".exe"
+  } else {
+    base
+  }
   let (code, out, err) = @process.collect_output(bin, args[:])
   guard code == 0 else { fail(args[0] + ": " + err.text()) }
   out.text().trim().to_owned()

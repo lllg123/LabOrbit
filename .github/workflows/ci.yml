@@ -108,3 +108,10 @@ jobs:
         run: |
           unset LABORBIT_AI_URL LABORBIT_AI_MODEL LABORBIT_AI_KEY
           moon run examples/classroom -- "$RUNNER_TEMP/six-seats"
+      - name: Verify the PowerShell student guide with one installed version
+        shell: pwsh
+        run: |
+          Set-Location "$env:RUNNER_TEMP/six-seats/pc-04"
+          $active = @(Get-Content current.json -Raw | ConvertFrom-Json)[-1]
+          if ($active.Length -ne 64) { throw 'Incomplete delivery ID' }
+          if (!(Test-Path -LiteralPath "$active/resources/start.mbt")) { throw 'Missing restored starter' }
