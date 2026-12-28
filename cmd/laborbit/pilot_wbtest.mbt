@@ -41,6 +41,24 @@ async test "offline hand-off retries a truncated copy and separates claim from r
     @json.parse(@disk.read_file(root + "/current.json").text()),
   )
   assert_true(history == [id])
+  // Losing the share after activation must leave the local copy intact.
+  let work = root + "/" + id + "/exercise.mbt"
+  @disk.write_file(work, "student work")
+  let pointer = @disk.read_file(root + "/current.json").text()
+  let unavailable = teacher + "/offline/bundle.json"
+  let (_, offline) = run(["claim", task, unavailable, "pc", root])
+  assert_true(
+    @json.parse(offline)
+    is { "status": "failed", "reason": "invalid_bundle", .. },
+  )
+  let (error, _) = run(["repair", task, unavailable, "pc", root, "--confirm"])
+  assert_eq(error, 1)
+  assert_true(@disk.read_file(root + "/current.json").text() == pointer)
+  assert_eq(@disk.read_file(work).text(), "student work")
+  let (_, retried) = run(["claim", task, file, "pc", root])
+  assert_true(@json.parse(retried) is { "status": "received", .. })
+  assert_true(@disk.read_file(root + "/current.json").text() == pointer)
+  assert_eq(@disk.read_file(work).text(), "student work")
   let returned = teacher + "/claim.json"
   @disk.write_file(returned, received)
   let (_, summary) = run(["deliveries", path, returned])

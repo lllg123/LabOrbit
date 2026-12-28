@@ -82,6 +82,18 @@ jobs:
           mv "$assets/start.mbt" "$RUNNER_TEMP/expected.mbt"
           moon run cmd/laborbit -- repair "$task" "$bundle" pc-01 "$root" | jq -e '.status == "preview" and (.changes | length) == 1'
           test ! -e "$assets/start.mbt"
+          test "$(id -u)" -ne 0
+          cp "$root/current.json" "$RUNNER_TEMP/pointer.json"
+          trap 'chmod u+w "$assets" "$root/$active"' EXIT
+          chmod a-w "$assets" "$root/$active"
+          code=0
+          moon run cmd/laborbit -- repair "$task" "$bundle" pc-01 "$root" --confirm || code=$?
+          test "$code" -eq 1
+          test ! -e "$assets/start.mbt"
+          cmp "$root/current.json" "$RUNNER_TEMP/pointer.json"
+          test "$(cat "$assets/exercise.txt")" = "my work"
+          chmod u+w "$assets" "$root/$active"
+          trap - EXIT
           moon run cmd/laborbit -- repair "$task" "$bundle" pc-01 "$root" --confirm | jq -e '.status == "repaired" and .recheck.status == "pass"'
           cmp "$assets/start.mbt" "$RUNNER_TEMP/expected.mbt"
           test "$(cat "$assets/exercise.txt")" = "my work"
@@ -107,11 +119,11 @@ jobs:
       - name: Replay the full six-seat lesson offline
         run: |
           unset LABORBIT_AI_URL LABORBIT_AI_MODEL LABORBIT_AI_KEY
-          moon run examples/classroom -- "$RUNNER_TEMP/six-seats"
+          moon run examples/classroom -- "$RUNNER_TEMP/中文机房 C19"
       - name: Verify the PowerShell student guide with one installed version
         shell: pwsh
         run: |
-          Set-Location "$env:RUNNER_TEMP/six-seats/pc-04"
+          Set-Location -LiteralPath "$env:RUNNER_TEMP/中文机房 C19/pc-04"
           $active = @(Get-Content current.json -Raw | ConvertFrom-Json)[-1]
           if ($active.Length -ne 64) { throw 'Incomplete delivery ID' }
           if (!(Test-Path -LiteralPath "$active/resources/start.mbt")) { throw 'Missing restored starter' }
