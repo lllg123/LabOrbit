@@ -2,13 +2,18 @@
 
 LabOrbit 面向高校计算机实验课，帮助教师在开课前找出需要处理的座位，帮助学生在保留自己作业的同时恢复课程文件。首个使用场景是 MoonBit 入门课。
 
-**开发进度**　已完成六座位回放、师生指南和 C18 本地离线演练。[演练记录](docs/pilot-results.md)列出了验证结果与限制。真实课堂试用仍待开展。
+**v0.1.0 发布准备**　[更新记录](CHANGELOG.md) · [发布清单](docs/release.md) · [回归结果](docs/regression.md) · [Apache-2.0](LICENSE)
+
+目前从源码运行。已在 Windows 和 Ubuntu CI 验证 Native 工作流。macOS、真实机房共享盘和学生账号策略尚未验证。六座位演示使用模拟数据，真实课堂试用进度见[演练记录](docs/pilot-results.md)。
 
 ## 六座位离线演示
 
-首次安装依赖后，从仓库根目录运行以下命令。演示使用仓库内的教师示例和合成数据，无需模型或学生名单。每次指定一个不存在的输出目录。
+先安装含 `moon 0.1.20261104` 的 MoonBit 工具链和原生 C 编译器。首次获取源码和依赖时需要联网。已有仓库可在根目录从 `moon update` 开始。演示无需模型或学生名单。每次指定一个不存在的输出目录。
 
 ```sh
+git clone https://github.com/lllg123/LabOrbit.git
+cd LabOrbit
+moon update
 moon build --target native
 moon run examples/classroom -- local/six-seats
 ```
@@ -242,6 +247,6 @@ moon run cmd/laborbit -- report csv local/batch.json local/progress.json fixture
 | 复检 | A04 学生重新运行示例，教师刷新座位表 | 就绪从 2/6 变为 3/6，重复回执不影响计数 |
 | 课中与课后 | 学生查看本地错误解释，可选用 AI 辅导。教师汇总练习进度与高频问题 | 练习完成按学生计数，设备就绪按座位计数，换座不重复计算 |
 
-首版计划采用 MoonBit 原生命令行工具、共享目录或离线文件和本地报表。系统软件变更由机房管理员处理。教师发布的资源和示例限于课程范围，真实名册、学生源码和原始日志不进入公开示例。
+首版采用 MoonBit 原生命令行工具、共享目录或离线文件和本地报表。系统软件变更由机房管理员处理。教师发布的资源和示例限于课程范围，真实名册、学生源码和原始日志不进入公开示例。
 
 详见[提交计划与验收样例](docs/commit-plan.md)。

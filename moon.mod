@@ -6,11 +6,13 @@ readme = "README.md"
 
 repository = "https://github.com/lllg123/LabOrbit"
 
-keywords = [ "education", "lab", "inventory" ]
+license = "Apache-2.0"
+
+keywords = [ "education", "lab", "inventory", "teaching", "moonbit" ]
 
 preferred_target = "native"
 
-description = "Classroom lab inventory and course environment checks for MoonBit"
+description = "Check MoonBit lab environments, distribute course resources, recover starter files and report classroom progress."
 
 import {
   "moonbitlang/async@0.22.5",

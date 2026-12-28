@@ -7,6 +7,8 @@ moon build --target native
 moon run examples/classroom -- local/six-seats
 ```
 
+也可以将最后一个参数换成 `"local/中文机房 C19"` 复测中文及空格路径。若要核验发布候选版本，请使用[发布清单](../../docs/release.md)中的干净目录步骤。
+
 输出目录由程序新建，已存在时停止。需要重跑时换一个目录名。遇到失败时保留该目录用于排查，先看最后生成的检查回执。全程不会调用模型。
 
 | 座位 | 数据来源 | 初检 | 复检后 |
