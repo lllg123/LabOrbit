@@ -104,3 +104,7 @@ jobs:
           grep -q '2/5' "$RUNNER_TEMP/classroom.html"
           moon run cmd/laborbit -- report csv "$RUNNER_TEMP/session.json" "$RUNNER_TEMP/progress.json" fixtures/receipts/*.json fixtures/progress/a04-recheck.json > "$RUNNER_TEMP/classroom.csv"
           grep -q '"resource_missing","","A04","0","1"' "$RUNNER_TEMP/classroom.csv"
+      - name: Replay the full six-seat lesson offline
+        run: |
+          unset LABORBIT_AI_URL LABORBIT_AI_MODEL LABORBIT_AI_KEY
+          moon run examples/classroom -- "$RUNNER_TEMP/six-seats"

@@ -4,6 +4,17 @@ LabOrbit 面向高校计算机实验课，帮助教师在开课前找出需要�
 
 **开发进度**　C15 已支持资产清单、课程模板、环境自检、机房汇总、资源打包、按座位领取、示例验证、受管文件恢复、离线错误解释和可选 AI 辅导。教师可分别查看实验进度与设备状态，导出 HTML 和 CSV。
 
+## 六座位离线演示
+
+首次安装依赖后，从仓库根目录运行以下命令。演示使用仓库内的教师示例和合成数据，无需模型或学生名单。每次指定一个不存在的输出目录。
+
+```sh
+moon build --target native
+moon run examples/classroom -- local/six-seats
+```
+
+打开输出目录的 `classroom.html` 查看结果，或用 `classroom.csv` 核对明细。详见[回放场景与预期结果](examples/classroom/README.md)。
+
 ## 本地运行
 
 安装 MoonBit 工具链和可用的原生 C 编译器后，在仓库根目录运行以下命令。本地验证使用 MoonBit 编译器 `0.10.20+65efd5b93`。

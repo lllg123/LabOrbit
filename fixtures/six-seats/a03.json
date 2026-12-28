@@ -1,0 +1,8 @@
+[
+  {
+    "device_id": "pc-03", "room": "A", "seat": "A03", "os": "Windows",
+    "software": [{"name": "moon", "version": "0.1.20260901"}],
+    "observed_at_ms": "1798352000000",
+    "moon_status": "ok", "workspace_status": "directory"
+  }
+]
