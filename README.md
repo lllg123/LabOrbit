@@ -15,6 +15,10 @@ moon run examples/classroom -- local/six-seats
 
 打开输出目录的 `classroom.html` 查看结果，或用 `classroom.csv` 核对明细。详见[回放场景与预期结果](examples/classroom/README.md)。
 
+## 师生试用
+
+先阅读[试用方案](docs/pilot.md)，再按[教师指南](docs/teacher.md)发布材料，按[学生指南](docs/student.md)领取和回传。单机演练与六座位回放使用独立目录，均可不配置 AI。
+
 ## 本地运行
 
 安装 MoonBit 工具链和可用的原生 C 编译器后，在仓库根目录运行以下命令。本地验证使用 MoonBit 编译器 `0.10.20+65efd5b93`。
